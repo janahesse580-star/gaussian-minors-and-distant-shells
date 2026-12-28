@@ -1,0 +1,4 @@
+Rational envelopes passed
+Graphs 33866 graph-size pairs 168146
+Integer-scaled nonempty Gaussian principal minors 5364
+All checks passed

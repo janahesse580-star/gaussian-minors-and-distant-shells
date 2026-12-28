@@ -1,0 +1,5 @@
+Frequency, shell and angular margins passed
+Ball multiplier 0.4611587920072 observed 0.46137974723 0.46121523617 0.46117297842
+Ball multiplier -0.15886622314205 observed -0.15982677454 -0.15910550071 -0.1589259883
+Tail entropy and layer identities passed for both endpoints
+Strip autocorrelation and the one-sided coefficient -0.3678794411714423

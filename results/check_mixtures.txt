@@ -1,0 +1,11 @@
+Rational frequency and tilt margins passed
+lambda 1.0e-5 argmax 0.002238532819336 maximum 4.999824375803e-6
+lambda 0.1 argmax 0.2371241455594 maximum 0.04435778484137
+lambda 1.0 argmax 0.7412666368192 maximum 0.2618308993007
+lambda 2.0 argmax 1.0 maximum 0.3678794411714
+lambda 4.0 argmax 1.289085730855 maximum 0.4578474320336
+lambda 16.0 argmax 1.758717314812 maximum 0.5328326802019
+lambda 64.0 argmax 1.937629066382 maximum 0.5408037194937
+lambda 1000.0 argmax 1.996000032127 maximum 0.5413389647296
+Monotone covariance and integrated-error checks passed
+All checks passed

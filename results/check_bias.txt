@@ -1,0 +1,5 @@
+Fixed-size sampling laws 432 event inequalities 1254 integer-order tests 3888
+Rare-atom power inequalities 120
+Log-scale parameter checks 32
+Abstract rare-atom check passed
+All checks passed
