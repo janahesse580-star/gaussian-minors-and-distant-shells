@@ -1,0 +1,1677 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Distant shells and convolution operators on separated point sets},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Distant shells and convolution operators}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\sinc}{sinc}
+\DeclareMathOperator{\TV}{TV}
+\newcommand{\ii}{\mathrm{i}}
+\newcommand{\rs}{\rho_*}
+\newcommand{\bB}{\mathcal B}
+\newcommand{\Mod}{\mathcal M}
+\newcommand{\ang}{\Omega}
+\newcommand{\lc}{\mathcal L}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\normop}[1]{\left\|#1\right\|_{2\to 2}}
+\newcommand{\RV}{\mathrm{Var}}
+\newcommand{\Sph}{\mathbb S}
+\newcommand{\absval}[1]{\left|#1\right|}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad HARMONIC ANALYSIS
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Distant shells and convolution operators\\on separated point sets\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+We count ordered pairs in distant shells of unit-separated periodic sets
+whose intensity is within a factor $\exp(o(n))$ of optimal.
+Windows of relative width $1/n$ have a local limit with a monotone
+low-frequency factor. The estimate holds on a half-line of sufficiently
+fast growing radii, or above any diverging radius after removal of an
+exceptional set of small logarithmic measure. At large fixed radii we
+give a one-sided bound. For arbitrary separated sets, sample normalized
+ball and Gaussian kernels at pair differences and divide by the optimal
+intensity. When $R/\sqrt n\to\infty$ the sharp norm of their difference
+is asymptotic to $2(\sqrt2-1)e^{\sqrt2-2}/n$. A related expansion for
+truncated inverse powers holds with a variable exponent. At relative
+intensity tending to one we obtain an exponential law for rescaled
+log distances sampled from the tail. Near the integrability threshold
+the conditional entropy has a sharp one-sided density correction,
+attained by deleting periodic strips.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{Three scales of comparison}
+
+How much can one infer about distances in an actual high-dimensional
+packing from its density? A periodic configuration can have many points
+per cell and a period far larger than any observation radius. Even the
+distance distribution at a typical point is discrete. A comparison
+between continuous Fourier multipliers must therefore be combined with
+a way to test the sampled kernels at their jumps.
+
+We study three questions. The common input is a set $X$ of centers
+at mutual distances at least one. Write $V_n$ for the volume of the
+Euclidean unit ball and $\rs=2^n\Delta_n/V_n$ for the optimal center
+intensity in $\R^n$. If $X$ is periodic, let $\rho$ be its intensity.
+All logarithms are natural unless a base is indicated.
+
+\begin{enumerate}
+\item Suppose $\log(\rs/\rho)=o(n)$. Let $A_X(R)$ count nonzero
+ordered displacements of length at most $R$, averaged over starting
+points in a period cell and including all endpoint images. On the
+ranges in Theorems~\ref{th:growing} and~\ref{th:slow} we prove
+\[
+ \frac{A_X(R)}{\rho V_nR^n}=(1+o(1))\lc_R,\qquad
+ \lc_R\ge1\ \text{nonincreasing}.
+\]
+The same factor gives an unsmoothed local limit on the scale
+$u=n(r^2/R^2-1)$. For large fixed $R$, Theorem~\ref{th:thin}
+gives a lower bound in a shell with relative thickness exponentially
+small in $R^4$. The low frequencies need to be retained in the proofs.
+\item For arbitrary separated sets we compare the matrices obtained
+by sampling the uniform probability density of the radius-$R$ ball
+and the centered Gaussian density with covariance $R^2 I_n/n$.
+Both matrices are normalized by $\rs$. Theorems~\ref{th:bv}
+and~\ref{th:ball} give bounds uniform in the configuration, the
+size of a period cell and the weights in the quadratic form.
+The positive and negative sharp coefficients for their difference
+are the extrema of $(2a-a^2)e^{-a}$ on $a\ge0$. For a tail with
+density proportional to $r^{-np}\ind_{\{r\ge R\}}$, $p>1$,
+Theorem~\ref{th:power} gives a Gaussian mixture and an explicit
+correction, separating the effect of the spatial jump from the
+multiplier error.
+\item Suppose $\rho/\rs\to1$ and sample ordered edges by that tail.
+Theorem~\ref{th:edge} treats the log distance and the conditional
+entropy of the endpoint including its period image. If $p\downarrow1$,
+a deficit $\delta=1-\rho/\rs$ can produce an entropy loss of order
+$\delta/(p-1)$. Theorem~\ref{th:critical} gives the sharp leading
+one-sided coefficient $1/e$, with a separate radius error.
+Section~\ref{sec:strips} realizes this effect on periodic packings.
+\end{enumerate}
+
+The last question requires stronger density control than the first.
+All three concern distances well beyond the separation scale. None
+decides the behavior of the contact graph or the full inverse-power
+energy.
+
+\subsection*{Prior work and scope}
+
+For numerical pair correlations of disordered packings see Skoge,
+Donev, Stillinger and Torquato \cite[Figures 7 and 8]{SDST}.
+Zachary and Torquato \cite[(49)--(51)]{ZT} and Andreanov, Scardicchio
+and Torquato \cite[(22)--(24)]{AST} use radial smoothing for periodic
+structures. Vanoni, Guo and Torquato \cite[Sections IV--VI]{VGT}
+study proposed pair correlations under positivity constraints.
+Our input consists of the points themselves. The radii in our
+local limits diverge, and we do not infer decorrelation at every fixed
+distance. The randomness in Ji's limit laws \cite[Theorems 1.1
+and 1.2]{Ji} comes from a translate of the window relative to the
+integer lattice. Here the window centers are points of the input.
+
+For continuous symbols, Ciccone and Wr\'obel
+\cite[Proposition 5.1]{CW} compare sphere, ball and Gaussian averages.
+For maximal functions on the integer lattice see
+\cite{BMSW,NW}. In particular, high-order approximations by discrete
+Gaussians, with additional arithmetic terms, are available in
+\cite[Propositions 4 and 5]{HNW}, \cite[Proposition 6.1 and
+Theorem 6.1]{JS} and \cite[Proposition 3.1]{Mao}. We consider one
+radius at a time with bounds uniform in the radius. The normalization
+uses continuous volume and the optimal packing intensity. Arbitrary
+separated sites need not carry a translation group. A key issue here
+is removing smoothing on the distance variable despite the possibly
+infinite mass of the sampling spectrum.
+
+We use a finite union-volume bound of Bezdek \cite{Bez},
+as stated in \cite[Theorem 7.3]{BK}. This is also the geometric
+inequality used in the proof of \cite[Lemma 9.1]{Tilts}.
+That preprint contains the Gaussian sampling estimate and a complex
+Gaussian calculation for one or two blocks, applied to collision
+counts in oblique products. We recall the needed facts, with a
+level-set proof of the sampling estimate. The shell limits, operator
+extrema and tail entropy below use further estimates in the physical
+and frequency variables.
+
+\section{Intensity, sampling and frequency measures}\label{sec:common}
+
+\subsection{Normalizations}
+
+Use the upper density of the union of radius-$1/2$ balls in moving
+ball windows, taking the supremum over window centers before the
+upper limit in radius. For fixed $n$ counting centers times ball
+volume gives the same limit, by a shell of bounded thickness at the
+boundary. If $M_n(H)$ is the largest number of separated points in
+a half-open cube of side $H$, then
+\[
+ \frac{M_n(H)}{(H+1)^n}\le \rs\le\frac{M_n(H)}{H^n}.
+\]
+For the first inequality repeat the cube with period $H+1$.
+For the second, the mesh cubes meeting a ball are contained in its
+enlargement by $\sqrt n H$. Let the ball radius grow first. Letting
+$H$ grow then proves that cubic periodic inputs suffice for the
+supremum. This also gives the same supremum with a fixed window
+center. A maximal separated set on a cubic torus of side greater
+than two covers it by unit balls. Thus
+\[
+ 1\le V_n\rs\le2^n,\qquad
+ \gamma_n=\frac1n\log(V_n\rs).
+\]
+All spatial limits used below can be taken at fixed dimension.
+Constants denoted by $C,c$ may change from line to line. They are
+absolute unless a dependence is indicated.
+
+For a periodic $X$ write $\Lambda$ for a period lattice, $V$ for
+its covolume, $x_1,\dots,x_m$ for the representatives and
+$\rho=m/V$. The count $A_X$ in the introduction has measure
+\[
+ \dd A_X=\frac1m\sum_{i,j=1}^m\ \sum_{\ell\in\Lambda}^{\prime}
+              \delta_{\norm{x_j+\ell-x_i}},
+\]
+where only zero displacements are omitted. Write
+\[
+ W=\rho V_n,\quad d=\rho/\rs,\quad
+ \eta=\frac1n\log(\rs/\rho),\quad
+ \dd\Mod=\frac1{m\rho}\sum_{i,j,\ell}\delta_{x_j+\ell-x_i}.
+\]
+The origin is included in $\Mod$. For a radial test $K$,
+$\int K\,\dd\Mod=\rho^{-1}(K(0)+\int K(r)\,\dd A_X(r))$
+whenever absolutely convergent.
+
+For a finite or periodic separated set put
+\[
+ [K]_X(i,j)=\rs^{-1}\sum_\ell K(x_j+\ell-x_i),
+\]
+where the finite case has only $\ell=0$. Thus the matrix includes the
+diagonal. For a complex unit vector $v$ put
+\[
+ M_v=\rs^{-1}\sum_{i,j,\ell}\overline v_i v_j
+                  \delta_{x_j+\ell-x_i},\qquad |M_v|\le M_{|v|}.
+\]
+Here $|v|$ denotes the vector of absolute values. For the periodic
+constant vector $v_0=m^{-1/2}\mathbf 1$ we have $M_{v_0}=d\Mod$.
+Use $\widehat K(\xi)=\int K(x)e^{-\ii\ip{\xi}{x}}\,\dd x$.
+For Schwartz functions, Fourier inversion or periodization gives
+\begin{equation}\label{eq:spectral}
+ \ip{v}{[K]_X v}=\int K\,\dd M_v=\int\widehat K\,\dd\sigma_v ,
+\end{equation}
+where $\sigma_v$ is nonnegative. With
+$J_v(\xi)=|\sum_j v_j e^{\ii\ip{\xi}{x_j}}|^2$, it is
+\[
+ \dd\sigma_v=\frac{J_v(\xi)}{\rs(2\pi)^n}\,\dd\xi
+ \quad\text{or}\quad
+ \sigma_v=\frac1{\rs V}\sum_{\xi\in2\pi\Lambda^*}J_v(\xi)\delta_\xi.
+\]
+The dual lattice pairs integrally with $\Lambda$.
+For $\Mod$ the corresponding weights are
+$c_\xi=|m^{-1}\sum_j e^{\ii\ip{\xi}{x_j}}|^2$ with $c_0=1$.
+In particular $\sigma_{v_0}$ has mass $d$ at the origin.
+
+\subsection{The Gaussian estimate}
+
+Set
+\[
+ \phi_R(x)=\left(\frac n{2\pi R^2}\right)^{n/2}
+                 e^{-n\norm{x}^2/(2R^2)},\qquad
+ a_R(\xi)=\frac{R^2\norm{\xi}^2}{2n}.
+\]
+Write $Q_R(v)=\int\phi_R\,\dd M_v$ and $Q_R=\int\phi_R\,\dd\Mod$
+for the periodic count. These equal integrals of $e^{-a_R}$
+against their respective frequency measures.
+
+\begin{lemma}\label{lem:sampling}
+For all $R>0$,
+\begin{align}
+ 0\le Q_R(v)&\le
+   \min\{e^{2n/R^2},\,(\sqrt e/R)^n+3^n\},\label{eq:qv}\\
+ 1\le Q_R&\le
+   \min\{e^{n(\eta+2/R^2)},\,W^{-1}[(\sqrt e/R)^n+3^n]\}.
+                                                        \label{eq:q}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+For every finite separated set $U$ we use
+\begin{equation}\label{eq:hall}
+ |U|\le\rs\vol\Big(\bigcup_{x\in U}B(x,1)\Big).
+\end{equation}
+This is \cite[Theorem 7.3]{BK} with the packing body the ball of
+radius $1/2$. It is immediate for a singleton and for $n=1$.
+For completeness, any violation would increase the optimal intensity
+by a fixed amount. Place copies of $U$ on a fixed mesh of spacing
+greater than its diameter plus two inside large cubic period cells
+of near-optimal inputs. Keep all copies at distance greater than
+one from cell boundaries. Uniformly translate the old input and erase
+the old points in the displayed unions, one union per copy. Their
+expected count per copy is the old intensity times the union volume.
+Insertion preserves separation, and the number of copies per unit
+volume stays bounded below as the periods grow. A strict violation
+contradicts the definition of $\rs$.
+
+For a finite $X$, let $k=\phi_{R/\sqrt2}$ and $Tf=((k*f)(x_i))_i$.
+If $\norm{z-x_i}\le1$, Cauchy--Schwarz gives
+\begin{align*}
+ |(k*f)(x_i)|^2
+ &\le (k*|f|^2)(z)\int_{\R^n}\frac{k(x_i-y)^2}{k(z-y)}\,\dd y\\
+ &=(k*|f|^2)(z)\exp(2n\norm{z-x_i}^2/R^2).
+\end{align*}
+The equality follows by completing the square. Apply \eqref{eq:hall}
+to the points where $|(k*f)(x_i)|^2>u$. Their unit balls lie in the
+set where $k*|f|^2>u e^{-2n/R^2}$. Integrating over $u>0$ gives
+$\norm{Tf}_2^2\le\rs e^{2n/R^2}\norm f_2^2$. Since
+$TT^*=\rs[\phi_R]_X$, this proves the exponential bound.
+
+For a periodic set repeat $v$ on a growing array of cells and
+normalize by the square root of their number. Every fixed cell
+offset contributes with relative multiplicity tending to one.
+Absolute Gaussian summability gives the periodic bound. For the
+other estimate, the number of nonzero displacements up to radius
+$s\ge1$ from any point is bounded by $(1+2s)^n\le3^n s^n$
+by disjoint balls. Integrate against $-\phi_R'(s)$, use
+$V_n\phi_R(0)\le(\sqrt e/R)^n$, and bound the matrix norm by its
+largest absolute row sum. The row estimate before normalization is
+$V_n^{-1}[(\sqrt e/R)^n+3^n]$. Now $V_n\rs\ge1$ gives
+\eqref{eq:qv}, and division instead by $\rho$ gives the second bound
+in \eqref{eq:q}. The lower estimates follow from the spectra, in
+particular the constant coefficient for $\Mod$.
+\end{proof}
+
+\subsection{Two radial formulas}
+
+For $U$ uniform on $\Sph^{D-1}$ let $\ang_D(z)=\E\cos(zU_1)$.
+For $h\ge0$ put $F(y)=\ang_D(D\sqrt{hy})$. The radial equation of an
+averaged plane wave gives
+\[
+ yF''+\tfrac D2F'+\tfrac{D^2h}4 F=0,\quad F(0)=1 .
+\]
+While $F>0$, $z=-F'/(DF)$ satisfies
+\begin{align}
+ yz'&=D(yz^2-z/2+h/4),\qquad z(0)=h/2,\label{eq:riccati}\\
+ z(y)&=h/2+Dy\int_0^1 v^{D/2}z(yv)^2\,\dd v .\label{eq:int}
+\end{align}
+The latter follows by an integrating factor. On any interval from
+zero with $yh\le1/8$, $F$ is positive and $h/2\le z\le h$.
+Indeed the upper barrier $h>0$ has negative right side in
+\eqref{eq:riccati}, the lower bound follows from \eqref{eq:int}, and
+the bounded logarithmic derivative precludes a zero. At $h=0$ the
+factor is constant.
+
+Throughout the paper use
+\[
+ t=\norm{x}^2/R^2,\quad u=n(t-1),\quad
+ k_n=\frac{\sqrt n\,(n/2)^{n/2}e^{-n/2}}{\Gamma(1+n/2)}
+        \longrightarrow\pi^{-1/2}.
+\]
+In particular $V_nR^n\sqrt n\,\phi_R(x)=k_n e^{-u/2}$. Under
+$\phi_R(x)\,\dd x$, $u$ has the centered chi-square density
+\begin{equation}\label{eq:wn}
+ w_n(u)=\frac{k_n}{2\sqrt n}
+       (1+u/n)^{n/2-1}e^{-u/2}\ind_{\{u>-n\}} ,
+\end{equation}
+interpreted as zero outside the support. Stirling's formula and
+the mode $-2$ give $\sqrt n\,w_n\le1$ for all sufficiently large $n$,
+with compact-uniform limit $1/(2\sqrt\pi)$.
+
+The Fourier transform of $\phi_R e^{\ii\omega u}$ is
+\begin{equation}\label{eq:complex}
+ h_n(\omega)\exp(-a_R/(1-2\ii\omega)),\qquad
+ h_n(\omega)=e^{-\ii n\omega}(1-2\ii\omega)^{-n/2}.
+\end{equation}
+This follows by Gaussian integration, using the branch continuous at
+zero. Its modulus is $q^{-n/4}e^{-a_R/q}$, $q=1+4\omega^2$.
+On every bounded frequency interval at fixed $n,R$ the transform
+is dominated by an integrable Gaussian against either sampling
+spectrum. We will apply \eqref{eq:spectral} to these tests before
+passing to kernels with jumps.
+
+\section{A thin shell at large fixed radius}\label{sec:fixed}
+
+In Sections~\ref{sec:fixed}--\ref{sec:exception} work with the periodic
+count $\Mod$ and put
+\begin{equation}\label{eq:band}
+ B_R=8(\eta+4/R^2+4\log n/n),\qquad
+ b_\xi=R\norm\xi/n,\qquad
+ L_R(t)=\sum_{b_\xi^2\le B_R}c_\xi\ang_n(n b_\xi\sqrt t).
+\end{equation}
+Use $L_R=L_R(1)$ when no argument is shown. Write $\sinc v=\sin(v)/v$
+with value one at zero.
+
+\begin{theorem}\label{th:thin}
+Let $R\ge128$, $B=B_R\le1/32$. For any integer $J\ge1$ with
+\[
+ 8B(J+1)+1/2\le R^2/16,\qquad D_J=n2^{-J}\ge100,
+\]
+we have, uniformly for all sufficiently large $n$,
+\begin{equation}\label{eq:thin}
+ \int_{\abs{r^2/R^2-1}\le2^{-J}} r^{-n}\,\dd A_X(r)
+       \ge \tfrac14 W L_R\ge\tfrac14 W .
+\end{equation}
+If $R\ge128$ is fixed and $\eta\to0$, we can take
+$J=\lfloor R^4/8192\rfloor$ eventually.
+\end{theorem}
+
+The fixed-radius assertion can require extremely large dimensions.
+In fact the limiting bandwidth charge $8B(J+1)$ is then at most
+$R^2/32+256/R^2$, and the condition $n\ge100\cdot2^J$ is essential
+to this choice of parameters.
+
+\subsection{A count comparison for bounded frequencies}
+
+For $0\le t\le2$, \eqref{eq:riccati} gives
+\begin{equation}\label{eq:lowratio}
+ L_R(t)\ge1,\qquad e^{-B|u|}\le\frac{L_R(t)}{L_R}\le e^{B|u|}.
+\end{equation}
+On $t\ge0$, removing the Gaussian weights in the retained sum gives
+\begin{equation}\label{eq:globL}
+ |L_R(t)|\le e^{nB/2}Q_R\le e^{5nB/8}.
+\end{equation}
+Say that $P$ has bandwidth $T$ with representing measure $\tau$ if
+$P(u)=\int_{[-T,T]}e^{\ii\omega u}\,\dd\tau(\omega)$ for a finite
+complex measure.
+
+\begin{lemma}\label{lem:band}
+Under the radius and $B$ assumptions of Theorem~\ref{th:thin},
+for bandwidth $T\le R^2/16$,
+\begin{equation}\label{eq:bandtest}
+ \left|\int\phi_R P(u)\,\dd\Mod-\int_{\R^n}\phi_R P(u)L_R(t)\,\dd x\right|
+ \le n^{-8}\norm{\tau}_{\TV}.
+\end{equation}
+No condition on $J$ is required.
+\end{lemma}
+
+\begin{proof}
+For a single frequency $\omega$, the low frequencies in
+\eqref{eq:complex} give exactly the second integral by averaging
+each plane wave over directions. Since $a_R=nb_\xi^2/2$, the omitted
+absolute contribution is bounded by
+\begin{equation}\label{eq:twobounds}
+ q^{-n/4}\min\bigl\{e^{-nB/(4q)}Q_{R/\sqrt{2q}},
+                       Q_{R/\sqrt q}\bigr\},\qquad q=1+4\omega^2.
+\end{equation}
+If $q\le R^2/32$, the first term has log divided by $n$ at most
+\[
+ -\tfrac14\log q+\eta+4q/R^2-B/(4q).
+\]
+Its derivative has the sign of $-1+16q/R^2+B/q<0$.
+At $q=1$ it is at most $-8\log n/n$. For $q>R^2/32$ the second
+bound in \eqref{eq:q} gives
+\[
+ e^{n\eta}\left[(\sqrt e\,q^{1/4}/R)^n+(3/q^{1/4})^n\right].
+\]
+Since $q\le1+R^4/64$, $\eta\le1/256$ and $R\ge128$, the two bases
+including $e^\eta$ are below $0.7$. Integrate against $\tau$ to finish.
+\end{proof}
+
+\subsection{A test with the required sign}
+
+\begin{proof}[Proof of Theorem~\ref{th:thin}]
+Set $D_h=n2^{-h}$, $m_h=\lfloor2BD_h\rfloor$, $D=D_J$ and
+\begin{equation}\label{eq:damping}
+ F_J(u)=\prod_{h=0}^J\sinc(2u/D_h)^{2m_h},\qquad
+ P(u)=(1-u^2/D^2)\sinc(u/8)^4 F_J(u).
+\end{equation}
+The sinc function is the characteristic function of a uniform
+variable on $[-1,1]$. Thus $F_J$ is represented by a probability
+measure with bandwidth at most $\sum_h4m_h/D_h\le8B(J+1)$.
+Since $u^2\sinc(u/8)^4=64\sin^2(u/8)\sinc(u/8)^2$, the extra
+bandwidth is at most $1/2$ and the representing measure for $P$
+has total variation at most $1+64/D^2<2$.
+
+We have $P\le\ind_{\{|u|\le D\}}$. The inequality
+$1-\sinc(v)^2\le v^2/3$ follows from $1-\cos t\le t^2/2$ and
+the second moment of the sum of two independent uniform variables
+on $[-1,1]$. Hence
+\begin{equation}\label{eq:dampnear}
+ 1-F_J(u)\le\frac{16Bu^2}{3D}.
+\end{equation}
+For $|u|\le1$ these estimates give $P\ge0.97$. For
+$D\le |u|\le2n$ choose $h$ such that $D_h\le|u|\le2D_h$.
+Then
+\begin{equation}\label{eq:dampfar}
+ F_J(u)\le2^{-2m_h}\le4\exp(-2(\log2)B|u|)\le4e^{-B|u|}.
+\end{equation}
+
+Apply Lemma~\ref{lem:band}. The central interval $|u|\le1$
+in the continuous integral contributes at least
+$2(0.97)e^{-1/32}L_R/(5\sqrt n)$ by
+\eqref{eq:wn} and \eqref{eq:lowratio}. The rest up to $|u|=D$
+contributes nonnegatively. At $D\le|u|\le n$ the absolute negative
+contribution is at most
+\[
+ \frac{8\cdot8^4}{D^3}\frac{L_R}{\sqrt n}.
+\]
+Indeed, bound $|1-u^2/D^2|$ by $u^2/D^2$ there and use
+$|\sinc(u/8)|\le8/|u|$ together with \eqref{eq:dampfar}.
+The remaining tail $u>n$ is exponentially small by
+\eqref{eq:globL}, $|P|\le2$ and
+$\Prob(\chi_n^2>2n)\le e^{-n(1-\log 2)/2}$, from the exponential
+moment at $1/4$. Thus
+\[
+ \int_{|u|\le D}\phi_R\,\dd\Mod\ge L_R/(4\sqrt n).
+\]
+On this shell the origin is absent. Using
+$V_n r^n\phi_R(r)\le k_n/\sqrt n\le1/\sqrt n$, by maximizing in
+$r$ and using Stirling's formula, proves \eqref{eq:thin}.
+\end{proof}
+
+\section{A local limit without averaging the radius}\label{sec:local}
+
+For a factor $\lc_R\ge1$ the three count conclusions will be written
+as follows. Put $u=n(r^2/R^2-1)$. For fixed real $\alpha<\beta$,
+\begin{align}
+ \frac1{W\lc_R}\int_{\alpha\le u\le\beta}r^{-n}\,\dd A_X(r)
+     &\longrightarrow \frac{\beta-\alpha}2,\label{eq:weighted}\\
+ \frac1{WR^n\lc_R}\int_{\alpha\le u\le\beta}\dd A_X(r)
+     &\longrightarrow e^{\beta/2}-e^{\alpha/2},\label{eq:local}\\
+ \frac{A_X(R)}{WR^n\lc_R}&\longrightarrow1.\label{eq:full}
+\end{align}
+Finite endpoints may be open or closed, including the upper endpoint
+in \eqref{eq:full}.
+
+\begin{theorem}\label{th:growing}
+Suppose a sequence of periodic inputs and lower radii $R_0$ satisfies
+\begin{equation}\label{eq:fast}
+ B_{R_0}\to0,\qquad R_0^2/16-8B_{R_0}(1+\log_2 n)\to\infty .
+\end{equation}
+Then \eqref{eq:weighted}--\eqref{eq:full} hold uniformly for
+$R\ge R_0$ with $\lc_R=L_R$ from \eqref{eq:band}.
+On this whole range $L_R$ is nonincreasing and
+\begin{equation}\label{eq:qcompare}
+ 1\le L_R\le Q_R\le e^{nB_R^2}L_R+n^{-8},\qquad
+ Q_R\le e^{n(\eta+2/R^2)} .
+\end{equation}
+For instance $R_0=10(\log n)^{1/4}$ and $\eta\le R_0^{-2}$ suffice.
+\end{theorem}
+
+Thus $A_X(R)/(WR^n)$ is nonincreasing up to a uniform relative
+$1+o(1)$ error. If $nB_{R_0}^2\to0$, one can use $Q_R$ in the
+three limits. If $n\eta\to0$ and $R_0/\sqrt n\to\infty$, one can
+use one. The first example in the theorem follows since
+$6.25-3.2/\log 2>0$.
+
+\subsection{Passing from bounded frequencies to intervals}
+
+We give the transfer step also for a tilted Gaussian, needed in
+Section~\ref{sec:exception}. Fix a sequence of radii and inputs. Let
+$\nu$ be the pushforward under $u=n(\norm x^2/R^2-1)$ of
+\begin{equation}\label{eq:nu}
+ \frac{\sqrt n}{\lc_R}\, e^{-\tau u}\phi_R\,\dd\Mod,\qquad \tau=o(1).
+\end{equation}
+Here $\tau$ denotes a real slope. The measure $\nu$ is positive.
+
+\begin{lemma}\label{lem:transfer}
+Suppose $0\le F\le1$ tends uniformly to one on compact sets and
+\begin{equation}\label{eq:weaktest}
+ \int F f\,\dd\nu\longrightarrow\frac1{2\sqrt\pi}\int f(u)\,\dd u
+\end{equation}
+for each integrable $f$ with a finite-measure representation of fixed
+bounded bandwidth. Suppose also that
+$\nu([-i-1,-i])\le C e^{\eps_n i}$ for integers $0\le i\le n$,
+with $\eps_n\to0$. Then \eqref{eq:weighted}--\eqref{eq:full} hold.
+\end{lemma}
+
+\begin{proof}
+Use $f(u)=K(u)e^{\ii w u}$, where
+$K(u)=\sinc^2 u+\sinc^2(u+\pi/2)$ is strictly positive, continuous
+and integrable. These functions have the required representations
+for every fixed $w\in\R$. At $w=0$ we obtain bounded total mass for
+$KF\,\dd\nu$. By Fourier inversion of a smooth compactly supported
+test and dominated convergence, $KF\,\dd\nu$ converges on such tests
+to $K(u)\,\dd u/(2\sqrt\pi)$. Uniform approximation extends this to
+continuous compactly supported tests. On each compact set, $K$ is
+bounded below and $F\to1$ uniformly. This gives convergence of $\nu$
+to $\dd u/(2\sqrt\pi)$ on the same tests. Fixed bounded intervals
+are continuity sets of this limit.
+
+Under the radius-to-$u$ map the exact identity of measures is
+\[
+ \frac{\delta_0(\dd r)+\dd A_X(r)}{WR^n\lc_R}
+      \ \longmapsto\ \frac1{k_n} e^{(1/2+\tau)u}\,\dd\nu(u).
+\]
+On compact intervals multiply also by $(1+u/n)^{-n/2}$ for
+\eqref{eq:weighted}. For \eqref{eq:full} the assumed bounds on negative
+unit intervals give an integrable geometric majorant for the weighted
+left tail, since the support begins at $-n$. This also makes the
+atom from $\delta_0$ negligible. The limiting weighted density is
+$\tfrac12 e^{u/2}$, with mass one on $(-\infty,0]$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{th:growing}]
+Take any $R=R_n\ge R_0$, set $B=B_R$ and use \eqref{eq:damping}
+with $J=\lfloor\log_2 n\rfloor$ so $1\le D_J<2$. Put $F=F_J$,
+$\lc_R=L_R$ and $\tau=0$. By \eqref{eq:dampnear} and
+\eqref{eq:dampfar}, $F$ tends uniformly to one on compact sets and
+$F(v)\le4e^{-B|v|}$ for $|v|\le2n$, using the trivial bound for
+$|v|<D_J$. Condition \eqref{eq:fast} leaves room for every fixed
+bandwidth after allowing for $F$. Apply \eqref{eq:bandtest} to $F f$.
+It follows that
+\[
+ \int F f\,\dd\nu=
+ \int_{-n}^\infty F(u) f(u)
+        \frac{L_R(1+u/n)}{L_R}\sqrt n\,w_n(u)\,\dd u+o(1).
+\]
+On $|u|\le n$ the integrand is bounded by $4|f(u)|$ and converges
+pointwise to $f(u)/(2\sqrt\pi)$. The remaining tail is negligible
+by \eqref{eq:globL} as before, since $f$ is bounded.
+This proves \eqref{eq:weaktest}.
+
+Use next the translated tests $F(u+i)\sinc^2(u+i)$, $0\le i\le n$.
+The representing total variations are at most one and the bandwidth
+bound is unchanged by translation. For $|u|\le n$,
+\[
+ F(u+i)\frac{L_R(1+u/n)}{L_R}\le4e^{Bi}.
+\]
+Integrating against $\sinc^2(u+i)\sqrt n\,w_n(u)$ gives at most
+$C e^{Bi}$. The tail is again uniformly negligible. As the test is
+bounded below on $[-i-1,-i]$, this proves the remaining condition
+of Lemma~\ref{lem:transfer}.
+
+To prove \eqref{eq:qcompare}, \eqref{eq:int} with $h=b_\xi^2$
+gives $0\le z(y)-h/2\le2yh^2$ for $0\le y\le1$ in the retained band.
+Thus
+\[
+ e^{-n(h/2+h^2)}\le\ang_n(n\sqrt h)\le e^{-nh/2}.
+\]
+Sum and bound the omitted Gaussian contribution by
+\eqref{eq:twobounds} at zero frequency. As $R$ increases,
+$B_R$ decreases and $b_\xi$ increases. Every retained factor is
+positive and nonincreasing until it is discarded. The zero mode
+remains one. This proves the monotonicity. The proof for arbitrary
+sequences $R_n$ gives uniformity.
+\end{proof}
+
+\section{Arbitrarily slow growth outside an exceptional set}\label{sec:exception}
+
+\begin{theorem}\label{th:slow}
+Let $r_0\to\infty$ and $\eta\to0$ with no restriction on their
+relative rates. Put
+\[
+ B(r)=8(\eta+4/r^2+8\log n/n).
+\]
+For each input there is a measurable $E_n\subset [r_0,\infty)$
+with
+\begin{equation}\label{eq:except}
+ \int_{E_n}\frac{\dd R}R\le C\exp(-c r_0^2/B(r_0))
+\end{equation}
+such that \eqref{eq:weighted}--\eqref{eq:full} hold uniformly for
+$R\ge r_0$ outside $E_n$. For $r=2^j r_0$ with $r\le R<2r$,
+use $x=R^2/r^2$, $b_\xi=r\norm\xi/n$ and
+\begin{equation}\label{eq:slowL}
+ \lc_R=L(x),\qquad
+ L(y)=\sum_{b_\xi^2\le B(r)}c_\xi\ang_n(n b_\xi\sqrt y).
+\end{equation}
+This factor is at least one and nonincreasing on the entire half-line.
+\end{theorem}
+
+The idea is to remove the linear part of the log of the low-frequency
+sum by a real exponential tilt. The remaining bandwidth requirement
+depends on a local measure of curvature. Its integral over each dyadic
+range is small even when \eqref{eq:fast} fails.
+
+\subsection{Curvature on one dyadic range}
+
+Fix $r$ as above, put $B=B(r)$, and assume $n$ large enough that
+$B\le10^{-4}$ and $r\ge128$. For $0\le y\le8$ the retained factors
+are positive by \eqref{eq:riccati}. With $h=b_\xi^2$, differentiation
+of \eqref{eq:int} gives
+\[
+ \sup|z'|\le 2h^2+32h\sup|z'|,\qquad \sup|z'|\le4h^2.
+\]
+The derivative is bounded on this interval by analyticity and positivity.
+Write $l(y)=n^{-1}\log L(y)$. Its second derivative is the weighted
+mean of $-z'$ plus $n$ times the corresponding variance of $z$.
+Consequently
+\[
+ -B\le l'\le0,\qquad l''\ge-4B^2 .
+\]
+The positive measure $\mu=(l''+4B^2)\,\dd y$ on $[0,8]$, extended by
+zero, has mass $m_\mu\le B+32B^2\le2B$. With
+$\tau=xl'(x)\in[-4B,0]$, Taylor's formula with integral remainder
+for $|u|\le n$ gives
+\begin{equation}\label{eq:curv}
+ -32B^2u^2/n\le
+ \log\frac{L(x(1+u/n))}{L(x)}-\tau u
+ \le4|u|\,\mu([x-4|u|/n,x+4|u|/n]).
+\end{equation}
+
+\subsection{Testing the tilted Gaussian}
+
+Lemma~\ref{lem:band} has the following version on this range. Replace
+$\phi_R$ by $e^{-\tau u}\phi_R$ on both sides of the comparison,
+replace $L_R(t)$ by $L(xt)$ and allow bandwidth $T=r^2/32$.
+The error is still at most $n^{-8}$ times the total variation of the
+representing measure.
+
+Indeed set $q_0=1+2\tau$, $R'=R/\sqrt{q_0}$. Then
+\[
+ e^{-\tau u}\phi_R=e^{n(\tau-\frac12\log q_0)}\phi_{R'},
+ \qquad 0\le\tau-\tfrac12\log q_0\le3\tau^2\le48B^2 .
+\]
+In the variable $u'=n(\norm v^2/(R')^2-1)$ the frequencies have
+modulus at most $T/q_0\le(R')^2/16$. Each discarded frequency satisfies
+$(R')^2\norm\xi^2/n^2>B$. The small-$q$ argument in
+\eqref{eq:twobounds}, now at $R'$, gives log error per dimension
+at most
+\[
+ 48B^2+\eta+4/r^2-B/4=48B^2-B/8-8\log n/n.
+\]
+The large-$q$ estimate remains exponentially small. In real space
+$|L(y)|\le e^{nB/2}Q_r\le e^{5nB/8}$ for every $y\ge0$.
+The contribution of $u>n$ to a continuous integral with a bounded
+test and this tilt is exponentially small times the test bound.
+Indeed the Gaussian tail now starts at $\chi_n^2>2q_0 n$,
+where $q_0\ge1-8B$.
+
+\subsection{Construction of the exceptional set}
+
+Take $J=\lfloor\log_2 n\rfloor$, $D_h=n2^{-h}$ and
+\[
+ M_h(x)=\mu([x-16\cdot2^{-h},x+16\cdot2^{-h}]),\qquad
+ Z(x)=\sum_{h=0}^J M_h(x).
+\]
+Declare $x$ exceptional if $Z(x)>T/128$. If $m_\mu=0$ there are no
+exceptions. Otherwise, with $N(x,y)$ the number of these intervals
+containing $y$, Jensen's inequality gives
+\[
+ \int_1^4\exp\left(\frac{\log2}{2m_\mu}Z(x)\right)\dd x
+ \le\frac1{m_\mu}\int\!\int_1^4 2^{N(x,y)/2}\,\dd x\,\dd\mu(y)\le C .
+\]
+For $x\ne y$ the last integrand is at most
+$C(1+|x-y|^{-1/2})$ by the geometric progression of radii.
+The exceptional length in $x$ is at most $C e^{-cr^2/B}$.
+Use $\dd R/R=\dd x/(2x)$ and sum over $r=2^j r_0$, using
+$B(r)\le B(r_0)$, to get \eqref{eq:except}.
+
+\subsection{Damping adapted to curvature}
+
+For nonexceptional $x$ define
+\[
+ F(v)=\prod_{h=0}^J
+      \sinc(2v/D_h)^{2\lfloor16D_h M_h(x)\rfloor}.
+\]
+Its bandwidth is at most $64 Z(x)\le T/2$ and the representing measure
+is a probability. As $1-F(v)\le C v^2\sum_h M_h(x)/D_h\le C'Bv^2$,
+it tends to one on compact sets. For $|u|\le n$ and $0\le i\le n$
+we have
+\begin{equation}\label{eq:shift}
+ F(u+i)e^{-\tau u}\frac{L(x(1+u/n))}{L(x)}\le C e^{16Bi}.
+\end{equation}
+If $|u|\le2i$, this follows from \eqref{eq:curv} and $m_\mu\le2B$.
+Otherwise $|u|\le2|v|$ with $v=u+i$. For $|v|<D_J$ the bound is
+immediate. In the remaining case choose $D_h\le|v|\le2D_h$.
+Then $4|u|/n\le16\cdot2^{-h}$. The growth allowed by
+\eqref{eq:curv} is at most $\exp(8|v|M_h(x))$, whereas the $h$th factor
+is at most $4\exp(-16(\log2)|v|M_h(x))$. This proves \eqref{eq:shift}.
+
+Apply the tilted comparison to \eqref{eq:nu} with $\lc_R=L(x)$.
+The remaining bandwidth $T/2$ tends to infinity. Equation~\eqref{eq:curv}
+gives compact convergence of the tilted ratio to one, and
+\eqref{eq:shift} at $i=0$ gives the integrable majorant $C|f|$ in
+the proof of \eqref{eq:weaktest}. The translated tests
+$F(u+i)\sinc^2(u+i)$ now give $\nu([-i-1,-i])\le C e^{16Bi}$
+by \eqref{eq:shift}. Lemma~\ref{lem:transfer} proves the three limits
+for every sequence outside $E_n$. Within each range the retained
+factors decrease. At its upper endpoint each frequency still retained
+has the same argument as in the next range, and only positive terms
+can be lost. This proves Theorem~\ref{th:slow}.
+
+\section{Radial tests with jumps on arbitrary separated sets}\label{sec:jump}
+
+Return to $[K]_X$ and $M_v$ normalized by $\rs$. Here and below the
+operator estimates apply to finite and periodic separated sets, with
+no density requirement. For arbitrary infinite separated sets the
+same upper bounds follow on finitely supported vectors and hence
+by completion. Bounds on rectangular restrictions follow by compression.
+
+Write
+\[
+ \bB_R(x)=\frac{\ind_{\{\norm x\le R\}}}{V_n R^n},\qquad
+ T_R=\min(R^2/16,e^{n/100}).
+\]
+An open ball is denoted by $\bB_R^{<}$ and all the ball estimates
+hold for either endpoint convention. For a unit vector $v$ let $\nu_v$
+be the pushforward of $\sqrt n\,\phi_R\,\dd M_v$ under
+$u=n(\norm x^2/R^2-1)$. Let $\nu_{\rm c}$ be the continuous reference
+obtained by replacing $M_v$ with Lebesgue measure. Its density is
+$\sqrt n\,w_n$. The pushforward $\nu_v$ is real even for complex
+vectors, by conjugate symmetry of pairs. Its variation is bounded
+by $\nu_{|v|}$.
+
+\begin{theorem}\label{th:bv}
+For $R\ge128$ and sufficiently large $n$, let $T=T_R$.
+For every real integrable function $f$ of bounded variation
+with finite absolute first moment,
+\begin{equation}\label{eq:bv}
+ \left|\int f\,\dd(\nu_v-Q_R(v)\nu_{\rm c})\right|
+ \le C e^{4n/R^2}\left[
+   \frac1n\int(1+|u|)|f(u)|\,\dd u+\frac{\RV(f)}T\right].
+\end{equation}
+Variation includes the specified point values. In particular
+\begin{equation}\label{eq:firstnorm}
+ \normop{[\bB_R-\phi_R]_X}\le C e^{4n/R^2}(1/n+1/T).
+\end{equation}
+\end{theorem}
+
+The norm estimate is $O_c(1/n)$ for $R\ge c\sqrt n$, $c>0$.
+It is $o(1)$ for $R\ge C_0\sqrt{n/\log n}$ with $C_0>2$.
+For fixed $\alpha<\beta$ a further consequence is
+\begin{align}
+ &\left\|\left[\frac{\ind_{\{\alpha\le u\le\beta\}}}{V_nR^n}
+ -\left((1+\beta/n)^{n/2}-(1+\alpha/n)^{n/2}\right)\phi_R
+                        \right]_X\right\|\notag\\
+ &\hspace{37mm}\le C_{\alpha,\beta}e^{4n/R^2}(1/n+1/T).
+                                                        \label{eq:shellop}
+\end{align}
+These conclusions use $f=k_n^{-1}e^{u/2}$ on the indicated interval
+and zero elsewhere, with $(-\infty,0]$ for \eqref{eq:firstnorm}.
+Then $\sqrt n\,\phi_R f$ is precisely the normalized indicator and
+the continuous integral is the volume ratio.
+
+\subsection{Absolute control in a finite band}
+
+Use the positive sign for characteristic functions in $u$.
+With $a=a_R(\xi)$, \eqref{eq:complex} gives
+\begin{equation}\label{eq:nuFT}
+ \widehat\nu_v(w)=\sqrt n\,h_n(w)F_v(w),\qquad
+ F_v(w)=\int e^{-a/(1-2\ii w)}\,\dd\sigma_v.
+\end{equation}
+For the reference measure the corresponding $F_{\rm c}$ is one.
+Taking moduli inside the frequency integral gives the majorant
+\[
+ J_v^*(w)=\sqrt n\,q^{-n/4}Q_{R/\sqrt q}(v),
+ \qquad q=1+4w^2.
+\]
+This also bounds the absolute contribution of any subcollection
+of the spectrum. The positive physical Gaussian permits the further
+bound with $|v|$ in place of $v$.
+
+For $|w|\le1/5$ we have
+\begin{equation}\label{eq:smallband}
+ J_v^*(w)\le C\sqrt n\, e^{4n/R^2-cnw^2}.
+\end{equation}
+For $1/5\le|w|\le T$ and $q\le R^2/32$,
+$-(\log q)/4+2q/R^2$ is decreasing, with value at $q=29/25$ less
+than $-0.036$. For larger $q$ use the row bound in \eqref{eq:qv}
+as in Lemma~\ref{lem:band}, now without $e^{n\eta}$. The two bases
+are below $0.7$. Thus
+\begin{equation}\label{eq:remote}
+ \int_{1/5\le |w|\le T}J_v^*(w)\,\dd w\le C e^{-0.02n},
+ \qquad
+ \int_{-T}^T J_v^*(w)\,\dd w\le C e^{4n/R^2}.
+\end{equation}
+The same inequalities hold for $\sqrt n\,|h_n(w)|$ with the factor
+$e^{4n/R^2}$ omitted.
+
+\subsection{Removing a smoothing at the spatial jump}
+
+Test $\nu_{|v|}$ against $\sinc^2(T(u-u_0)/2)$. The representing
+frequency density is supported on $[-T,T]$ and bounded by $C/T$.
+The test is bounded below by a positive constant on the interval
+of length $1/T$ about $u_0$. Equations~\eqref{eq:smallband}
+and~\eqref{eq:remote} therefore give, for every closed interval $I$,
+\begin{equation}\label{eq:interval}
+ |\nu_v|(I)\le\nu_{|v|}(I)\le C e^{4n/R^2}(|I|+1/T).
+\end{equation}
+This includes singletons. The reference measure satisfies the
+bound without the exponential.
+
+Let $\psi_T$ be the even probability density proportional to
+$\sinc^4(Tu/4)$. Its transform is supported on $[-T,T]$, and
+$\int |u|\psi_T(u)\,\dd u=O(1/T)$. For a pointwise function of
+bounded variation, a measure of total mass at most $\RV(f)$ controls
+$|f(u)-f(u-z)|$ on the closed interval joining the two arguments.
+For example decompose $f$ into the difference of two nondecreasing
+functions by its accumulated variation. Use their Stieltjes measures,
+including the full jump across any designated intermediate value.
+This also accounts for an isolated exceptional value of $f$.
+Integrate first with respect to $|\nu_v|$ and then against $\psi_T$.
+For fixed $z$, each variation point is counted over an interval of
+length $|z|$. Thus \eqref{eq:interval} gives
+\begin{equation}\label{eq:smooth}
+ \left|\int(f-f*\psi_T)\,\dd\nu_v\right|
+ \le C e^{4n/R^2}\RV(f)/T .
+\end{equation}
+The corresponding estimate for $Q_R(v)\nu_{\rm c}$ follows from
+\eqref{eq:qv}.
+
+\subsection{Cancellation of the linear term}
+
+For $|w|\le1/5$ we have
+\begin{align}
+ F_v(w)&=Q_R(v)-2\ii w\int a e^{-a}\,\dd\sigma_v
+                       +O(w^2 e^{4n/R^2}),\label{eq:linear}\\
+ |\Im h_n(w)|&\le Cn|w|^3 e^{-cnw^2}.\label{eq:imag}
+\end{align}
+The first two derivatives of the integrand of $F_v$ are bounded
+in modulus by $C(a+a^2)e^{-4a/5}\le C'e^{-a/2}$. Apply
+\eqref{eq:qv} at $R/\sqrt2$. The phase of $h_n$ is
+$n(\arctan(2w)/2-w)$, giving \eqref{eq:imag}.
+
+For the smoothed test in \eqref{eq:bv}, Fourier inversion gives an
+integral containing the factor
+$\sqrt n h_n(w)(F_v(w)-Q_R(v))$. On the remote band use
+\eqref{eq:remote} and $|\widehat f|\le\norm f_1$. In the small band
+take real parts, using that $\widehat\psi_T$ is real and even.
+The linear term in \eqref{eq:linear} is imaginary. Its product
+with $\Im h_n$ costs a factor $O(nw^4)$ after the Gaussian decay is
+extracted. Its product with the imaginary part of the transform of
+$f$ costs $O(w^2\int |u f(u)|\,\dd u)$ since $f$ is real.
+The quadratic remainder costs $O(w^2)$ times $\norm f_1$.
+Finally
+\[
+ \int_{\R}\sqrt n\,(w^2+nw^4)e^{-cnw^2}\,\dd w=O(1/n).
+\]
+Combining these bounds with \eqref{eq:smooth} proves
+Theorem~\ref{th:bv}.
+
+\section{The first correction and the sharp ball constants}\label{sec:sharp}
+
+Define the Schwartz kernel $P_R$ by
+$\widehat P_R(\xi)=(2a_R-a_R^2)e^{-a_R}$.
+
+\begin{theorem}\label{th:ball}
+For every $R\ge128$ and all sufficiently large $n$,
+\begin{align}
+ \normop{[\bB_R-\phi_R-P_R/n]_X}
+   &\le C e^{4n/R^2}(n^{-2}+T_R^{-1}),\label{eq:second}\\
+ [\bB_R]_X&\succeq -C e^{4n/R^2}T_R^{-1}I .\label{eq:posball}
+\end{align}
+For $R/\sqrt n\to\infty$ set $D_X=[\bB_R-\phi_R]_X$. Then
+\begin{align}
+ n\sup_X\lambda_{\max}(D_X)&\longrightarrow
+               2(\sqrt2-1)e^{\sqrt2-2},\label{eq:upper}\\
+ n\inf_X\lambda_{\min}(D_X)&\longrightarrow
+             -2(\sqrt2+1)e^{-2-\sqrt2}.\label{eq:lower}
+\end{align}
+Each extremum can be taken over just finite sets or just periodic
+sets. In particular the sharp norm coefficient is the larger absolute
+value, approximately $0.4611587920$.
+\end{theorem}
+
+\subsection{Retaining the low multiplier}
+
+\begin{lemma}\label{lem:low}
+For $a=a_R(\xi)$ and unit $v$,
+\begin{equation}\label{eq:lowball}
+ \left|\ip v{[\bB_R]_X v}
+     -\int_{a\le n/32}\widehat{\bB}_R(\xi)\,\dd\sigma_v(\xi)\right|
+ \le C e^{4n/R^2}/T_R.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Use $f(u)=k_n^{-1}e^{u/2}\ind_{\{u\le0\}}$ or its strict version.
+By \eqref{eq:smooth} we may smooth $f$ at the stated cost.
+In \eqref{eq:nuFT}, on $|w|\le1/5$, the part of $F_v(w)$ with
+$a>n/32$ is bounded by
+\[
+ e^{-0.36 n/32}Q_{R/\sqrt2}(v)
+\]
+since $25/29-1/2>0.36$. This suffices because
+$\int\sqrt n|h_n(w)|\,\dd w=O(1)$ and $0.36/32>1/100$.
+The rest of the band is covered by \eqref{eq:remote}, also for the
+omitted part alone.
+
+On the retained spectrum remove the smoothing again. For $|w|\le1/5$
+use \eqref{eq:smallband} and
+$|1-\widehat\psi_{T_R}(w)|\le C|w|/T_R$.
+For the entire remaining real line use
+\[
+ \sigma_v\{a\le n/32\}\le e^{n/64}Q_{R/\sqrt2}(v),\qquad
+ \int_{|w|\ge1/5}(1+4w^2)^{-n/4}\,\dd w
+       \le C(29/25)^{1-n/4}.
+\]
+The latter follows by factoring out $(1+4w^2)^{1-n/4}$.
+After multiplication by $\sqrt n$ and the first bound this is
+$O(e^{-0.019 n} Q_{R/\sqrt2}(v))$. The retained measure is finite.
+For each of its plane waves integration in physical space has no
+atom at the boundary. Inversion thus gives its exact integral
+against the ball density. This proves \eqref{eq:lowball} without
+summing the unsmoothed ball multiplier over the full spectrum.
+\end{proof}
+
+\subsection{Expansion from the radial equation}
+
+On $0\le y\le1$, $0\le h\le1/8$, equation~\eqref{eq:int} first gives
+$z=h/2+O(yh^2)$. Substituting this back gives
+\begin{equation}\label{eq:zexpand}
+ z(y)=h/2+\frac{D}{2(D+2)}yh^2+O(y^2 h^3).
+\end{equation}
+The uniform law in the unit $n$-ball is the projection of uniform
+measure on $\Sph^{n+1}$ onto the first $n$ coordinates. Indeed its
+squared radius is beta with parameters $n/2$ and $1$, independent of
+the uniform direction. Thus $\widehat{\bB}_R=\ang_D(D\sqrt h)$
+with $D=n+2$ and $h=2na/D^2$.
+For $a\le n/16$ it is positive and at most $e^{-na/(n+2)}$, and
+integration of \eqref{eq:zexpand} gives
+\begin{equation}\label{eq:logball}
+ \log\widehat{\bB}_R=-\frac{na}{n+2}
+       -\frac{n^2 a^2}{(n+2)^2(n+4)}+O(a^3/n^2).
+\end{equation}
+For $U=\log\widehat{\bB}_R+a$ we have
+$U\le2a/(n+2)$ and $|U|\le C(a+a^2)/n$. Since $U$ is bounded above,
+$|e^U-1-U|\le C U^2$ even for large negative $U$. Hence
+\[
+ \left|\widehat{\bB}_R-e^{-a}(1+(2a-a^2)/n)\right|
+        \le C n^{-2}e^{-a/2}.
+\]
+Integrate on $a\le n/32$ and use \eqref{eq:qv} at $R/\sqrt2$.
+The tails of the two smooth terms on $a>n/32$ are bounded after
+integration by $C e^{-0.012n}Q_{R/\sqrt2}(v)$, absorbing the polynomial
+by $C e^{a/10}$. Lemma~\ref{lem:low} proves \eqref{eq:second}, and
+positivity of the retained multiplier proves \eqref{eq:posball}.
+
+\subsection{Concentrating the weighted spectrum}
+
+Suppose $R/\sqrt n\to\infty$. Set $r^2=R\sqrt n$ and
+$\theta=r^2/R^2=\sqrt n/R$. The measure $e^{-\theta a}\,\dd\sigma_v$
+has total mass $Q_r(v)\le e^{2n/r^2}=1+o(1)$. Consequently the
+quadratic form of $[P_R]_X$ lies, up to $o(1)$, between the extrema of
+\[
+ (2a-a^2)e^{-(1-\theta)a},\qquad a\ge0.
+\]
+The functions converge uniformly to the expression at $\theta=0$,
+whose extreme points are $2-\sqrt2$ and $2+\sqrt2$.
+The error in \eqref{eq:second} is $o(1/n)$ uniformly.
+
+To realize either value take periodic sets with $d\to1$.
+By passing to a period sublattice with a larger cell the frequency
+mesh can be made arbitrarily fine. For the desired $a_*>0$ choose
+a frequency $\xi_*$ with $a_R(\xi_*)=a_*+o(1)$ and in the enlarged
+cell take
+\[
+ v_i=m^{-1/2}e^{-\ii\ip{\xi_*}{x_i}}.
+\]
+Then $\sigma_v$ has an atom of mass $m/(\rs V)=d$ at $\xi_*$.
+In the weighted spectrum this atom has mass $1-o(1)$, leaving
+$o(1)$ total mass elsewhere. The quadratic form converges to the
+desired value. A complex Rayleigh quotient of a real symmetric
+matrix is a convex combination of real ones from the two parts of the
+vector. Hence real vectors suffice at either extreme.
+
+Finally for fixed $n$ copy the whole enlarged cell on a growing box of
+cells with the same normalized vectors as in Lemma~\ref{lem:sampling}.
+Compact support of the ball and absolute summability of the other
+kernels give convergence of the forms. Choose the finite array to
+give error less than $n^{-2}$ before passing to the next dimension.
+This proves \eqref{eq:upper} and \eqref{eq:lower}.
+
+\section{A variable inverse-power tail}\label{sec:tail}
+
+Let $p>1$, $\lambda=n(p-1)$, $Z\sim\Exp(\lambda)$ with rate
+$\lambda$, and $s=R e^Z$. Define probability densities and a signed
+kernel by
+\begin{align}
+ K_{R,p}(x)&=\frac{p-1}{V_nR^n}
+    \left(\frac R{\norm x}\right)^{np}\ind_{\{\norm x\ge R\}},
+                                                       \label{eq:K}\\
+ G_{R,p}&=\E\phi_s,\qquad
+ \widehat H_{R,p}(\xi)=\E[a_s(\xi)^2 e^{-a_s(\xi)}]. \label{eq:GH}
+\end{align}
+Set $K_{R,p}(0)=0$. We may instead use $\norm x>R$.
+The kernel $H_{R,p}$ is the mean of the inverse transforms of the
+displayed integrand. For each fixed $n$ these inverse transforms
+are bounded in absolute value by $C_n\phi_{\sqrt2s}$ by differentiation
+and scaling. Their $L^1$ norms are uniformly bounded in $s$.
+Lemma~\ref{lem:sampling} applied with $|v|$ justifies the expectation
+also on the sampled matrices, including all period images.
+
+\begin{theorem}\label{th:power}
+For $R\ge128$, all sufficiently large $n$ and all $p>1$,
+put $\lambda_0=\min(1,\lambda)$ and abbreviate the three kernels as
+$K,G,H$. Then $[G]_X,[H]_X\succeq0$ and
+\begin{align}
+ \normop{[K-G+H/n]_X}
+    &\le C e^{4n/R^2}\left(\lambda_0/n^2+p/T_R\right),\label{eq:inv}\\
+ \normop{[H]_X}&\le C e^{4n/R^2}\lambda_0,\qquad
+ [K]_X\succeq-C e^{4n/R^2}(p/T_R)I. \label{eq:H}
+\end{align}
+If $R/\sqrt n\to\infty$ and $np/T_R=o(\lambda_0)$, then
+\begin{align}
+ n\sup_X\normop{[K-G]_X}&=m(\lambda)+o(\lambda_0),\label{eq:minv}\\
+ m(\lambda)&=\max_{b>0}\ \frac{\lambda}2 b^{\lambda/2}
+             \int_b^\infty u^{1-\lambda/2}e^{-u}\,\dd u .\label{eq:mlam}
+\end{align}
+One has $m(\lambda)\sim\lambda/2$ as $\lambda\downarrow0$ and
+$m(\lambda)\to4e^{-2}$ as $\lambda\to\infty$.
+For fixed $p>1$ and $R/\sqrt n\to\infty$ one also has
+\begin{equation}\label{eq:fixedp}
+ n\sup_X\normop{[K-\phi_R]_X}
+ \longrightarrow\max_{b\ge0}(b^2+2b/(p-1))e^{-b}.
+\end{equation}
+In each case either the finite or the periodic class suffices.
+\end{theorem}
+
+The factor $p/T_R$ is retained. The estimates cover unbounded $p$,
+but the asymptotic equality requires a jump error small compared
+with the leading correction.
+
+\subsection{Differentiating a truncated spectral integral}
+
+There is a pointwise identity
+\begin{equation}\label{eq:mixture}
+ K=p\,\E\bB_{R e^Z}-(p-1)\bB_R^{<}.
+\end{equation}
+The first term equals
+$(p-1)(V_nR^n)^{-1}\max(1,\norm x/R)^{-np}$ by direct integration in $Z$. Use the closed ball in the last term
+for the strict tail. Directly multiplying the error of
+\eqref{eq:second} by $p$ would also magnify the smooth part of the
+error. We instead work with the retained multiplier.
+
+Fix a smooth nonincreasing cutoff $\chi$ on $[0,\infty)$, equal to
+one on $[0,1/32]$ and zero on $[1/16,\infty)$, taking values in
+$[0,1]$. Put
+\[
+ F(s)=\int\chi(a_s/n)\widehat{\bB}_s\,\dd\sigma_v.
+\]
+Lemma~\ref{lem:low} implies
+\[
+ \ip v{[\bB_s]_Xv}=F(s)+O(e^{4n/s^2}/T_s).
+\]
+The extra band $n/32\le a_s\le n/16$ costs at most
+$C e^{-0.013 n}Q_{s/\sqrt2}(v)$ by the upper bound preceding
+\eqref{eq:logball}. At fixed $n$, $F$ and
+$\dot F(s)=sF'(s)$ are bounded on $s\ge R$. Indeed the spectral
+support stays in a fixed bounded set, and after scaling, the
+multipliers and their log derivatives have compact support.
+Integration by parts in $Z$ gives
+\begin{equation}\label{eq:parts}
+ p\,\E F(s)-(p-1)F(R)=\E\bigl(F(s)+\dot F(s)/n\bigr).
+\end{equation}
+Differentiating the radial integral at its upper endpoint gives
+$(1+\partial_{\log s}/n)\widehat{\bB}_s=\ang_n(s\norm\xi)$.
+The derivative on $\chi$ adds
+$2a_s\chi'(a_s/n)\widehat{\bB}_s/n^2$, again exponentially small
+after integration. Thus
+\begin{equation}\label{eq:retained}
+ \ip v{[K]_Xv}
+   =\E\int\chi(a_s/n)\ang_n(\sqrt{2na_s})\,\dd\sigma_v
+       +O(e^{4n/R^2}p/T_R).
+\end{equation}
+We have differentiated only a smooth integral. No derivative of a
+point count at a jump is used. The retained factors are between
+zero and $e^{-a_s}$ by \eqref{eq:riccati}--\eqref{eq:int}. This already
+gives the lower bound on $[K]_X$.
+
+\subsection{A uniform error for the smooth part}
+
+With $D=n$ and $h=2a/n$ in \eqref{eq:zexpand}, for $a\le n/16$,
+\[
+ \log\ang_n(\sqrt{2na})=-a-\frac{a^2}{n+2}+O(a^3/n^2).
+\]
+The log plus $a$ is nonpositive and has modulus $O(a^2/n)$.
+Consequently for all $a\ge0$,
+\begin{equation}\label{eq:sphereexp}
+ |\chi(a/n)\ang_n(\sqrt{2na})-e^{-a}(1-a^2/n)|
+              \le C n^{-2} a^2 e^{-3a/4}.
+\end{equation}
+For $a\le n/32$ expand the exponential as in \eqref{eq:logball},
+absorbing polynomial factors with $e^{-a/4}$. For larger $a$
+the retained part is at most $e^{-a}$ and the same bound follows
+since $a\ge n/32$.
+
+For any $0<\gamma<\beta$ and $b\ge0$,
+\begin{equation}\label{eq:mixbound}
+ \E[(b e^{2Z})^2 e^{-\beta b e^{2Z}}]
+          \le C_{\beta,\gamma}\lambda_0 e^{-\gamma b}.
+\end{equation}
+One estimate uses the supremum over $u\ge b$ of $u^2e^{-\beta u}$.
+For $b>0$ another uses the density bound $\lambda$ and substitution
+$u=b e^{2z}$, giving $(\lambda/2)\int_b^\infty u e^{-\beta u}\,\dd u$.
+For $b=0$ the left side vanishes.
+Apply \eqref{eq:mixbound} with $\beta=3/4$, $\gamma=1/2$ and
+$b=a_R$ in \eqref{eq:sphereexp}, then integrate against $\sigma_v$.
+The remaining integral is $Q_{R/\sqrt2}(v)\le e^{4n/R^2}$.
+This proves \eqref{eq:inv}. The same calculation with $\beta=1$
+bounds $[H]_X$ as asserted. Positivity of the two comparison matrices
+follows directly from their spectra.
+
+\subsection{Sharpness}
+
+Let $h_\lambda(b)=\E[(b e^{2Z})^2 e^{-b e^{2Z}}]$. Changing variables
+gives the expression in \eqref{eq:mlam}. This function is continuous
+on $[0,\infty)$ with value zero at zero, decays at infinity, and is
+decreasing for $b\ge2$. In fact there is a unique maximizer in $(0,2)$.
+For $b>0$,
+\[
+ b h_\lambda'(b)=\tfrac{\lambda}2
+                  (h_\lambda(b)-b^2e^{-b}).
+\]
+The ratio $h_\lambda(b)/(b^2e^{-b})$ is the mean of
+$\exp(4Z-b(e^{2Z}-1))$, strictly decreasing in $b$. At zero its
+right limit exceeds one, possibly being infinite, and at two it
+is less than one. This proves the assertion.
+
+By \eqref{eq:mixbound} and the contribution at $b=1$, $Z\le1/2$,
+we have $m(\lambda)\asymp\lambda_0$. The limit at infinity follows
+by taking $b=2$ and using $4e^{-2}$ as upper bound. For
+$\lambda\downarrow0$ use the bound $\lambda/2$ from the proof of
+\eqref{eq:mixbound} with $\beta=1$. Taking $b=\lambda$ gives the
+matching equivalent by dominated convergence in \eqref{eq:mlam}.
+
+Use the weighted measure of Section~\ref{sec:sharp} with
+$\theta=\sqrt n/R$. By \eqref{eq:mixbound},
+$\sup_b (e^{\theta b}-1) h_\lambda(b)\le C\theta\lambda_0$
+for small $\theta$. Therefore
+$\normop{[H]_X}\le m(\lambda)+o(\lambda_0)$.
+In a periodic set with $d\to1$ choose a frequency in an enlarged
+cell approximating the maximizing value of $b$ with error in
+$h_\lambda$ less than $\lambda_0/n$. The plane wave gives an atom of
+mass $d$ and all other contributions are nonnegative. At each fixed
+dimension a finite array approximates this form to the same accuracy
+by absolute summability. This proves \eqref{eq:minv} by \eqref{eq:inv}.
+
+For fixed $p$, expand $\exp(-a_R e^{2Z})$ to first order at $Z=0$.
+The second derivative is bounded by $C e^{-a_R/2}$ for all $Z\ge0$.
+The first derivative of $(a_R e^{2Z})^2\exp(-a_R e^{2Z})$ has the
+same bound. Since $\E Z=1/\lambda$ and $\E Z^2=2/\lambda^2$, the
+first multiplier for $[K-\phi_R]_X$ is
+$-e^{-a_R}(a_R^2+2a_R/(p-1))/n$, with integrated remainder
+$O_p(e^{4n/R^2}(n^{-2}+T_R^{-1}))$. The same weighted-spectrum
+argument gives \eqref{eq:fixedp} and completes the proof.
+
+\section{Distances and conditional entropy under tail sampling}\label{sec:entropy}
+
+Let $X$ be periodic, with $d=\rho/\rs$ and $\delta=1-d$.
+On ordered triples $(i,j,\ell)$ assign weights
+\[
+ r^{-np}\ind_{\{r\ge R\}},\qquad
+ r=\norm{x_j+\ell-x_i},\qquad \ell\in\Lambda,
+\]
+using zero at $r=0$. As before, a strict cutoff is also allowed.
+Divide the sum of the weights by $m$ to define the mean tail energy
+$E$. Normalizing by $mE$ gives a law $\Pi$ of $(I,J,\ell)$, with
+starting law $\pi$ on $I$. Let $U_m$ be uniform on the starting labels.
+Write $\lambda=n(p-1)$ and define
+\[
+ Y=\lambda\log(r/R),\qquad S_i=H_\Pi(J,\ell\mid I=i),\qquad
+ S=\E_\pi S_I .
+\]
+The entropies include the endpoint image, even when $J=I$.
+For fixed parameters the sum and its log moment are finite by dyadic
+summation using the $O_n(s^n)$ count at radii $s\ge1$ and $np>n$.
+
+\begin{theorem}\label{th:edge}
+Suppose $p>1$ may vary and
+\[
+ D=\delta+n/R^2+p/T_R\longrightarrow0,\qquad
+ S_*=n(\gamma_n+\log R)-\log(p-1)+\frac p{p-1}.
+\]
+Then
+\begin{align}
+ E&=\frac{e^{n\gamma_n}R^{-\lambda}}{p-1}(1+O(D)),
+      &\KL(\pi\Vert U_m)&=O(D),\label{eq:energy}\\
+ \Prob_\Pi(Y\ge y)&=e^{-y}(1+O(D)),\quad y\ge0,
+      &S&=S_*+O\left(\frac{pD}{p-1}\right).\label{eq:entropyS}
+\end{align}
+The tail estimate is relative, uniform even over unbounded $y$.
+Moreover
+\begin{align}
+ \E_\pi\absval{\Prob_\Pi(Y\ge y\mid I)-e^{-y}}
+      &\le C e^{-y}\sqrt D,\qquad y\ge0,\label{eq:conditional}\\
+ \E_\pi\sup_{y\ge0}\absval{\Prob_\Pi(Y\ge y\mid I)-e^{-y}}
+      &\le C D^{1/4},\label{eq:condsup}\\
+ \E_\pi|S_I-S_*|&\le C\frac p{p-1}\sqrt D.\label{eq:condmean}
+\end{align}
+Strict upper-tail events have the same bounds.
+\end{theorem}
+
+\begin{proof}
+For $s\ge R$ let $s_i(s)=([K_{s,p}]_X\mathbf1)_i$ and
+$\beta(s)=m^{-1}\sum_i s_i(s)$. In \eqref{eq:retained} the retained
+multiplier is between zero and the corresponding Gaussian.
+For $v_0$ the constant mode contributes exactly $d$. Hence
+\begin{equation}\label{eq:rows}
+ d-Cp/T_s\le\beta(s),\qquad
+ \normop{[K_{s,p}]_X}\le e^{2n/s^2}+Cp/T_s .
+\end{equation}
+The factor $e^{4n/s^2}$ is bounded under the hypotheses.
+Crucially these bounds contain no additive $1/n$ from an expansion.
+It follows that $\beta(s)=1+O(D)$ and
+\begin{equation}\label{eq:rowdev}
+ \frac1m\sum_i(s_i(s)-1)^2
+  =\norm{([K_{s,p}]_X-I)v_0}^2
+  \le\normop{[K_{s,p}]_X}^2-2\beta(s)+1\le C D .
+\end{equation}
+The two cutoff conventions obey the same estimates.
+
+The rows are strictly positive, and
+$\pi_i=s_i(R)/(m\beta(R))$. Jensen's inequality gives
+$\KL(\pi\Vert U_m)\le\log(\sum_i s_i(R)^2/(m\beta(R)^2))=O(D)$.
+The kernel normalization gives
+$E=e^{n\gamma_n}R^{-\lambda}\beta(R)/(p-1)$.
+For $s=R e^{y/\lambda}$ the exact tail identities are
+\begin{equation}\label{eq:tailratio}
+ \Prob_\Pi(Y\ge y)=e^{-y}\frac{\beta(s)}{\beta(R)},\qquad
+ \Prob_\Pi(Y\ge y\mid I=i)=e^{-y}\frac{s_i(s)}{s_i(R)} .
+\end{equation}
+Use the desired convention in the numerator, taking the intersection
+of the two events when $y=0$. These formulas give the unconditional
+estimate. In the conditional mean absolute error, the denominator
+$s_i(R)$ cancels against the starting probability. Apply
+\eqref{eq:rowdev} at both radii and Cauchy--Schwarz to get
+\eqref{eq:conditional}. Use a uniform mesh in $e^{-y}\in[0,1]$
+with $\lceil D^{-1/4}\rceil$ intervals and include the limit at zero.
+Monotonicity bounds the supremum by the mesh width plus the maximum
+at the mesh points. Summing the expected errors at these points proves
+\eqref{eq:condsup}.
+
+For each starting label the discrete Gibbs entropy formula gives
+\begin{equation}\label{eq:Si}
+ S_i=n(\gamma_n+\log R)-\log(p-1)+\log s_i(R)
+                      +\frac p{p-1}\E_\Pi(Y\mid I=i).
+\end{equation}
+For $z>0$ use $z|\log z|\le |z-1|+(z-1)^2$ to obtain
+$\E_\pi|\log s_I(R)|\le C\sqrt D$ by \eqref{eq:rowdev}.
+Integrating \eqref{eq:conditional} in $y$ now gives
+\eqref{eq:condmean}. Averaging \eqref{eq:Si} exactly gives
+\begin{equation}\label{eq:Sidentity}
+ S-S_*=\log\beta(R)+\KL(\pi\Vert U_m)
+               +\frac p{p-1}(\E_\Pi Y-1).
+\end{equation}
+The sign of the divergence is positive because
+$s_i(R)=m\pi_i\beta(R)$. Integrating \eqref{eq:tailratio} gives
+$\E_\Pi Y=1+O(D)$, proving \eqref{eq:entropyS}.
+\end{proof}
+
+When $p$ stays a positive distance above one,
+\eqref{eq:condmean} gives additive $o(1)$ error, including unbounded
+$p$ in the stated range. In this regime $E^{1/(np)}\to0$ by
+\eqref{eq:energy}. Estimates for this tail alone give no corresponding
+control on the energy of the shorter distances.
+
+\section{An entropy estimate at the integrability threshold}\label{sec:critical}
+
+\begin{theorem}\label{th:critical}
+Let $q=p-1\downarrow0$, $\lambda=nq$, $\delta\to0$ and
+$R/\sqrt n\to\infty$. With $S,S_*$ as above and absolute $c,C>0$,
+put
+\[
+ A=\frac{n^2}{(1+\lambda)R^2}+n^2 e^{-cn},\qquad
+ \varepsilon_n=C(\delta+q+n/R^2+e^{-cn}).
+\]
+Then
+\begin{equation}\label{eq:one-sided}
+ -\left(e^{-1}+\varepsilon_n\right)\frac\delta q-CA
+ \le S-S_*\le \varepsilon_n\frac\delta q+CA.
+\end{equation}
+In particular $\delta=o(q)$ and $R\sqrt{1+\lambda}/n\to\infty$
+suffice for additive $o(1)$ error. There is no lower bound on $q$
+as a function of $n$. The coefficient $e^{-1}$ cannot be reduced.
+\end{theorem}
+
+A fixed exponentially small absolute error in a moment need not remain
+small after division by $q$. We first establish a bound that can be
+integrated across the possibly very long interval of log radii.
+
+\subsection{A ball estimate for extremely large radii}
+
+Write
+\[
+ b_s=\ip{v_0}{[\bB_s]_Xv_0},\qquad
+ M_s=\int_{a_s\le n/32}\widehat{\bB}_s\,\dd\sigma_{v_0}.
+\]
+The endpoints used for $b_s$ will be specified as needed.
+The function $M_s$ is nonincreasing, since retained factors are positive
+and decreasing in $s$ and only positive factors are dropped. By the
+zero mode and the bound $\widehat{\bB}_s\le e^{-a_s/2}$
+on the retained spectrum we have
+\begin{equation}\label{eq:Ms}
+ d\le M_s\le e^{4n/s^2},\qquad
+ |b_s-M_s|\le C(s^{-2}+e^{-n/100})\qquad(s\ge R).
+\end{equation}
+The error follows from Lemma~\ref{lem:low}.
+
+\begin{lemma}\label{lem:huge}
+For $s\ge R$ with $s\ge e^{n/200}$ we also have
+\[
+ |b_s-M_s|\le C(n/s+\delta e^{-cn}).
+\]
+\end{lemma}
+
+\begin{proof}
+We first construct a periodic allocation. On the torus
+$\R^n/\Lambda$ the union of the projected open unit balls about
+any subset of the representatives has volume at least the size of
+that subset divided by $\rs$. Indeed, copy that subset in $k^n$
+adjacent cells and apply \eqref{eq:hall} in space. Divide by $k^n$
+and pass to the limit. At fixed lattice and dimension only
+$O(k^{n-1})$ boundary cells contribute an error, and using open balls
+does not change volume.
+
+Partition the projected union by its incident labels. Give each
+label a supply of $1/\rs$ and each region capacity equal to its
+volume, allowing flow precisely along incidences. The preceding
+inequality for every subset of labels is the cut condition for a
+flow using all the supply. The finite max-flow min-cut theorem and
+nonatomicity of volume give disjoint measurable regions of volume
+$1/\rs$ for the labels. Assign a nearest image of the label to each
+allocated point, resolving ties measurably. Lifting periodically
+produces an occupied-set indicator $f$ of mean $d$. The measure
+$f(x)\,\dd x$ is carried to
+$\mu=\rs^{-1}\sum_{x\in X}\delta_x$ by a periodic displacement of
+length at most one.
+
+Use torus inner products and Fourier coefficients with normalized
+cell volume, and spatial convolution with ordinary Lebesgue measure
+or the indicated measure. Then
+\[
+ b_s=d^{-1}\ip\mu{\bB_s*\mu},\qquad
+ M_s=d^{-1}\sum_{a_s\le n/32}|\widehat\mu(\xi)|^2\widehat{\bB}_s(\xi),
+\]
+where the first expression means integration against $\mu$ over
+a cell divided by its volume and by $d$. Write $b_s^f,M_s^f$ for the
+same quantities with $f$ in place of $\mu$. Moving the two endpoints
+changes distances by at most two. Since $0\le f\le1$ and its mean is
+$d$, counting the annulus gives
+\[
+ |b_s-b_s^f|\le(1+2/s)^n-(1-2/s)^n\le Cn/s .
+\]
+
+We also have $\norm{\phi_{s/2}*(\mu-f)}_\infty\le Cn/s$.
+Indeed a displacement by at most one changes the Gaussian at $x$
+in absolute value by at most
+\[
+ \phi_{s/2}(x)\left[\exp((4n/s^2)(\norm x+1/2))-1\right].
+\]
+Integrate this majorant using $f\le1$. For $y=2\norm x/s$ use
+$2y\le1+y^2$ and the chi-square law of $ny^2$. The integral is at most
+\[
+ e^{n/s+2n/s^2}(1-2/s)^{-n/2}-1=O(n/s).
+\]
+On the retained spectrum
+$0\le\widehat{\bB}_s\le e^{-a_s/2}=|\widehat\phi_{s/2}|^2$.
+Parseval and Cauchy--Schwarz applied to the smoothed difference and
+sum now give $|M_s-M_s^f|\le Cn/s$, using $d\to1$ and
+$\norm{\phi_{s/2}*f}_\infty\le1$.
+
+Finally $|\widehat{\bB}_s|\le C e^{-cn}$ throughout $a_s\ge n/32$.
+To see this, let $F(z)=\ang_{n+2}(z)$. At $z=s\norm\xi=n/4$,
+\eqref{eq:riccati} and the bound preceding \eqref{eq:logball}
+give $|F(z)|+|F'(z)|\le C e^{-cn}$ by the chain rule.
+Beyond that point the radial equation gives
+$(F^2+(F')^2)'=-2(n+1)(F')^2/z\le0$.
+The nonzero Fourier coefficients of $f$ have squared sum
+$d(1-d)$ by Parseval since $f$ is an indicator. Consequently
+$|b_s^f-M_s^f|\le C\delta e^{-cn}$, proving the lemma.
+\end{proof}
+
+\subsection{Integrating the error and exploiting the sign}
+
+In this subsection put $s(t)=R e^{t/\lambda}$ and $w(t)=(1+t)e^{-t}$.
+We have
+\begin{equation}\label{eq:interr}
+ \int_0^\infty w(t)|b_{s(t)}-M_{s(t)}|\,\dd t
+ \le C\left(\frac{\lambda}{1+\lambda}R^{-2}
+                    +\lambda n e^{-cn}+\delta e^{-cn}\right).
+\end{equation}
+Indeed, for $s(t)\le e^{n/200}$ use $e^{-n/100}\le s(t)^{-2}$
+in \eqref{eq:Ms} and integrate the resulting exponential. For
+larger radii use Lemma~\ref{lem:huge}. For its first term use
+$w\le1$ and $\dd t=\lambda\,\dd s/s$. For the last term use
+$\int_0^\infty w=2$.
+
+Set $L_j=\int_0^\infty t^j e^{-t} b_{s(t)}\,\dd t$, $j=0,1$,
+and $\beta=\beta(R)$ from Section~\ref{sec:entropy}. Use $\bB_R^{<}$
+in $b_R$ for the inclusive tail and $\bB_R$ for the strict tail.
+In the integrals $L_j$ either convention suffices since the distance
+set is countable. Equations~\eqref{eq:mixture} and
+\eqref{eq:tailratio} imply
+\begin{align}
+ \beta&=pL_0-q b_R,\qquad \beta\E_\Pi Y=pL_1-qL_0,\label{eq:L01}\\
+ \beta(\E_\Pi Y-1)&=p(L_1-L_0)-q(L_0-b_R).
+                                                       \label{eq:difference}
+\end{align}
+For the second identity in \eqref{eq:L01}, integrate the tail in
+$y$. The two independent unit-rate exponential variables in the
+first term add to a variable of density $t e^{-t}$.
+
+Write $P(t)=M_{s(t)}-d$. It is nonnegative and nonincreasing, and
+\[
+ P(t)\le\delta+C(n/R^2)e^{-2t/\lambda}.
+\]
+Because $t-1$ has exponential mean zero, its covariance with $P$ is
+nonpositive. For the lower bound use the last display only on $[0,1]$,
+where $\int_0^1(1-t)e^{-t}\,\dd t=e^{-1}$. Thus
+\begin{equation}\label{eq:cov}
+ -\frac\delta e-C\frac{\lambda}{1+\lambda}\frac n{R^2}
+ \le\int_0^\infty(t-1)e^{-t}P(t)\,\dd t\le0 .
+\end{equation}
+By \eqref{eq:interr} this integral equals $L_1-L_0$ up to the
+error there. Also \eqref{eq:Ms} gives
+$|L_0-b_R|\le C(\delta+n/R^2+e^{-cn})$. The same bound holds for
+$|\beta-1|$ and $\KL(\pi\Vert U_m)$ by Theorem~\ref{th:edge}.
+
+Substitute \eqref{eq:difference} into \eqref{eq:Sidentity}.
+The coefficient of $L_1-L_0$ is $p^2/(q\beta)$, with
+$p^2/\beta=1+O(\delta+q+n/R^2+e^{-cn})$.
+Using $\lambda/q=n$ gives the stated $A$ from the radius error in
+\eqref{eq:cov} and the first two terms of \eqref{eq:interr}.
+The last term in \eqref{eq:interr} contributes at most
+$C e^{-cn}\delta/q$. The other errors are absorbed since $q\le1$
+eventually. This proves \eqref{eq:one-sided}.
+
+\section{Sharpness by deleting periodic strips}\label{sec:strips}
+
+We finish Theorem~\ref{th:critical} on actual periodic sets. Take
+$q=n^{-2}$, so $\lambda=1/n$, and fix $h,c_0>0$. In each dimension
+choose a cubic periodic separated set of period $H\ge1$ with intensity
+ratio $d_0\ge1-n^{-10}$. Take any $R\ge n^6 H$ and let $N$ be a nearest
+integer to $R e^{c_0 n}/H$. Delete $\lfloor hqN\rfloor$ consecutive
+layers of whole cells in every group of $N$ along the first axis,
+with all transverse coordinates treated alike. This preserves
+separation. The period in the first axis is $L=NH$, the deleted
+fraction is $\eps=hq+o(q)$, and $\delta=1-d_0(1-\eps)=hq+o(q)$.
+
+Write $F$ for the one-dimensional indicator of the retained strips.
+In each retained cell distribute the normalized mass of its points
+uniformly throughout that cell, giving density $d_0$ and displacements
+at most $\sqrt n H$. The annulus estimate used in
+Lemma~\ref{lem:huge}, now with width $2\sqrt n H$ on each side,
+gives for all $s\ge R$
+\begin{equation}\label{eq:strip}
+ b_s=\frac{d_0}{1-\eps}
+       \E_{Z\sim\bB_s}\left[\frac1L\int_0^L F(x)F(x+Z_1)\,\dd x\right]
+       +O(n^{3/2}H/R).
+\end{equation}
+Here $Z$ is uniform in the $n$-ball. The overlap is between
+$1-2\eps$ and $1-\eps$, so $|b_s-1|=O_h(q)$ uniformly.
+
+For fixed $0<t<c_0$ put $s=R e^{nt}$. Then $s/L=o(q)$, and the
+overlap equals $1-\eps+o(q)$ uniformly over displacements within the
+ball. Thus $b_s=1+o(q)$. For fixed $t>c_0$, the density of $Z_1$
+is unimodal with maximum $O(\sqrt n/s)$ by the ratio $V_{n-1}/V_n$.
+Its reduction modulo $L$ is within $O(L\sqrt n/s)=o(q)$ of uniform
+in total variation. Indeed, on each interval of length $L$ the
+integral of the absolute deviation from the interval average is at
+most $L$ times the variation there. Sum over intervals and use
+unimodality. The expected overlap is therefore $(1-\eps)^2+o(q)$,
+and $b_s=1-hq+o(q)$.
+
+Dominated convergence applied to $(b_{s(t)}-1)/q$ in the integrals
+of Section~\ref{sec:critical} gives
+\[
+ L_0=1-hq e^{-c_0}+o(q),\qquad
+ L_1=1-hq(1+c_0)e^{-c_0}+o(q).
+\]
+Equations~\eqref{eq:difference} and \eqref{eq:Sidentity} imply
+\[
+ S-S_*\longrightarrow -h c_0 e^{-c_0}.
+\]
+Taking $c_0=1$ attains the lower coefficient in
+\eqref{eq:one-sided} since $A\to0$ and $\delta/q\to h$.
+Alternatively delete a fraction $n^{-1}+o(n^{-1})$ by the same
+whole-cell rule with $c_0=1$. All the preceding overlap estimates
+then hold with $n^{-1}$ in place of $hq$ and errors $o(n^{-1})$.
+They give $S-S_*\sim-n/e$. Even arbitrarily large radii and relative
+density tending to one do not by themselves give additive $o(1)$
+entropy error near the integrability threshold. This example concerns
+tail sampling only.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The programs check frequency margins, angular multipliers, endpoint conventions, mixtures of scales and the entropy calculation. Numerical quadrature illustrates the formulas. All uniform error statements and sharp constants are established by the proofs.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\clearpage
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{AST}
+A. Andreanov, A. Scardicchio and S. Torquato.
+Extreme lattices: symmetries and decorrelation.
+\emph{Journal of Statistical Mechanics: Theory and Experiment}
+(2016), 113301. \doi{10.1088/1742-5468/2016/11/113301}.
+\arxiv{1309.1301v1}.
+
+\bibitem{Bez}
+K. Bezdek.
+On the maximum number of touching pairs in a finite packing of
+translates of a convex body.
+\emph{Journal of Combinatorial Theory, Series A} \textbf{98}
+(2002), 192--200. \doi{10.1006/jcta.2001.3204}.
+
+\bibitem{BK}
+K. Bezdek and M.\,A. Khan.
+Contact numbers for sphere packings.
+In \emph{New Trends in Intuitive Geometry} (2018), 25--47.
+\doi{10.1007/978-3-662-57413-3_2}. \arxiv{1601.00145v2}.
+
+\bibitem{BMSW}
+J. Bourgain, M. Mirek, E.\,M. Stein and B. Wr\'obel.
+On discrete Hardy--Littlewood maximal functions over the balls in
+$\Z^d$: dimension-free estimates.
+In \emph{Geometric Aspects of Functional Analysis} (2020), 127--169.
+\doi{10.1007/978-3-030-36020-7_8}. \arxiv{1812.00154v2}.
+
+\bibitem{CW}
+V. Ciccone and B. Wr\'obel.
+On high dimensional maximal functions associated to Gaussians,
+balls, and spheres. Preprint version, 2026. \arxiv{2509.13791v2}.
+
+\bibitem{HNW}
+M. Hormozi, J. Niksi\'nski and B. Wr\'obel.
+Dimension-free estimates for full discrete maximal functions
+associated with Euclidean balls and spheres.
+Preprint, 2026. \arxiv{2609.10763v1}.
+
+\bibitem{Tilts}
+janahesse580. Oblique products, random shears and collision counts
+in sphere packing. In \emph{Random linear maps, oblique product packings and energy directions},
+preprint collection, version 1.0.0 (2026).
+\doi{10.5281/zenodo.25696553}. File \texttt{tilts.pdf}.
+
+\bibitem{Ji}
+X.\,H. Ji.
+Normal and lognormal asymptotics for lattice-point counts in random
+translates of high-dimensional balls.
+Preprint, 2026. \arxiv{2608.30810v1}.
+
+\bibitem{JS}
+K. Jin and Q. Su.
+Full-radius dimension-free maximal inequalities for discrete Euclidean
+balls. Preprint, 2026. \arxiv{2609.08433v3}.
+
+\bibitem{Mao}
+S.-C. Mao.
+Dimension-free estimates for the full discrete Euclidean ball maximal
+function. Preprint, 2026. \arxiv{2609.10083v2}.
+
+\bibitem{NW}
+J. Niksi\'nski and B. Wr\'obel.
+Dimension-free estimates for discrete maximal functions and lattice
+points in high-dimensional spheres and balls with small radii.
+\emph{Journal de Math\'ematiques Pures et Appliqu\'ees}
+\textbf{214} (2026), 103955. \doi{10.1016/j.matpur.2026.103955}.
+\arxiv{2503.16952v2}.
+
+\bibitem{SDST}
+M. Skoge, A. Donev, F.\,H. Stillinger and S. Torquato.
+Packing hyperspheres in high-dimensional Euclidean spaces.
+\emph{Physical Review E} \textbf{74} (2006), 041127.
+\doi{10.1103/PhysRevE.74.041127}. \arxiv{cond-mat/0608362v1}.
+
+\bibitem{VGT}
+C. Vanoni, A. Guo and S. Torquato.
+Analysis of conjectural improvements to Minkowski's lower bound on
+the sphere packing density. Preprint, 2026. \arxiv{2608.00920v4}.
+
+\bibitem{ZT}
+C.\,E. Zachary and S. Torquato.
+High-dimensional generalizations of the kagom\'e and diamond crystals
+and the decorrelation principle for periodic sphere packings.
+\emph{Journal of Statistical Mechanics: Theory and Experiment}
+(2011), P10017. \doi{10.1088/1742-5468/2011/10/P10017}.
+\arxiv{1108.3792v2}.
+\end{thebibliography}
+
+\end{document}

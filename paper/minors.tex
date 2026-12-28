@@ -1,0 +1,867 @@
+% This standalone preprint is released under CC BY 4.0.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=28mm,top=27mm,bottom=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{array,booktabs,xcolor,fancyhdr}
+\usepackage{microtype}
+\usepackage[unicode,bookmarksnumbered]{hyperref}
+\definecolor{ink}{RGB}{19,44,66}
+\definecolor{accent}{RGB}{0,95,104}
+\hypersetup{pdftitle={Matching penalties for random subsets and Gaussian principal minors},pdfauthor={janahesse580},
+  pdfsubject={Research preprint, version 1.0.0. Not peer reviewed.},
+  colorlinks=true,linkcolor=accent,citecolor=accent,urlcolor=accent}
+\urlstyle{same}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{1pt plus .5pt}
+\setlength{\emergencystretch}{2em}
+\renewcommand{\headrulewidth}{.25pt}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\itshape\color{ink}Matching penalties and Gaussian principal minors}
+\fancyhead[R]{\small\color{ink}janahesse580}
+\fancyfoot[C]{\small\thepage}
+\fancypagestyle{opening}{\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyfoot[L]{\footnotesize\color{ink}Research preprint \quad v1.0.0 \quad 2026}
+\fancyfoot[R]{\footnotesize\color{ink}CC BY 4.0 \qquad \thepage}}
+\raggedbottom
+\allowdisplaybreaks[2]
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\Prob}{\mathbb{P}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\doi}[1]{\href{https://doi.org/#1}{doi:\nolinkurl{#1}}}
+\newcommand{\arxiv}[1]{\href{https://arxiv.org/abs/#1}{arXiv:\nolinkurl{#1}}}
+\DeclareMathOperator{\tr}{tr}
+\DeclareMathOperator{\Var}{Var}
+\DeclareMathOperator{\Cov}{Cov}
+\DeclareMathOperator{\vol}{vol}
+\DeclareMathOperator{\supp}{supp}
+\newcommand{\KL}{D_{\rm KL}}
+\newcommand{\base}{\sigma_0}
+\newcommand{\Gm}{\mathcal G}
+\begin{document}
+\thispagestyle{opening}
+\noindent{\sffamily\small\color{accent} RESEARCH PREPRINT \quad / \quad DISCRETE GEOMETRY
+\hfill \textbf{v1.0.0}}\par
+\vspace{4pt}
+\hrule height .55pt
+\vspace{14pt}
+{\raggedright\color{ink}\fontsize{21}{25}\selectfont\bfseries
+Matching penalties for random subsets\\and Gaussian principal minors\par}
+\vspace{10pt}
+\noindent{\large janahesse580}\hfill{\small December 2026}\par
+\vspace{13pt}
+\noindent{\sffamily\bfseries\small\color{accent} ABSTRACT}\par
+\smallskip
+\begingroup\small\noindent
+For a uniform $M$-subset of a graph, we give an upper bound on
+$\E\exp(-c\nu)$, where $\nu$ is the maximum matching size in the
+induced subgraph. For each $0<c\le1$ the bound depends only on $M$,
+the graph order and its independence number. We apply it to principal minors of
+the Gaussian kernel. Optimizing a single determinant recovers the unrestricted
+sphere packing exponent at a dimension-dependent threshold. On a full
+orthogonal product of candidate lists, a test using the mean determinant
+pays exactly half the entropy of the block proportions relative
+to the weighted block rates, with a uniform finite error estimate. This
+persists under an exponentially small per-point R\'enyi divergence of any fixed order
+above one. At order one, a biased mean can attain the unrestricted rate.
+For equal blocks and a per-point divergence budget $e^{-bn}$, the
+necessary scale of the allowed total log loss is at least $(b-o(1))n$,
+and the constant is attainable.\par
+\endgroup
+\vspace{10pt}
+\noindent{\footnotesize\itshape This AI-assisted preprint has not been peer reviewed.
+The final section before the references describes the research process.}\par
+\vspace{7pt}
+\hrule height .25pt
+
+\section{What a mean determinant certifies}
+
+A large Gaussian determinant is evidence that most pairs of design
+points avoid short distances. In a large candidate set one may try to
+find such a determinant by computing an average of principal minors.
+The average is particularly accessible for a Cartesian product, because
+the eigenvalues can be read off from much smaller matrices. How much
+does this sufficient condition cost?
+
+Write $B_R^n$ for the closed Euclidean ball of radius $R$ about zero.
+For a list in $B_R^n$ put
+\begin{equation}\label{eq:kernel}
+ K_{ij}=\exp(-nt\norm{x_i-x_j}^2/2),\qquad
+ Z(S)=\det K_{S,S},\qquad L=M e^{-nt},
+\end{equation}
+where $S$ has $M$ labels and $t>0$. A single set passes the test when
+$Z(S)\ge e^{-L}$. We compare this test with $\E_U Z\ge e^{-L}$ for
+the uniform law $U$ on all $M$-subsets, and with variants allowing a
+choice of sampling law. The logarithms in the proofs are natural.
+
+Let $\Delta_n$ be the supremum of upper densities of packings by
+balls of radius $1/2$, allowing all center sets of minimum distance
+at least one. Define
+\[
+ D_n=2^n\Delta_n,\qquad \gamma_n=\frac{\log D_n}{n}.
+\]
+The quantity we compare is $\log M/n-\log R$. For $R,t\to\infty$
+the optimal single-set test gives $\gamma_n+o(1)$ uniformly in the
+dimension (Theorem~\ref{th:capacity}). A product of $\ell$ lists
+has block dimensions $n_i$ with sum $n$, block radii $R_i$ with
+$\sum_i R_i^2\le R^2$, and all combinations of labels. With
+$w_i=n_i/n$, put
+\[
+ H(w)=-\sum_i w_i\log w_i,\qquad
+ \Gm(w)=\sum_i w_i\gamma_{n_i}-\tfrac12 H(w).
+\]
+For fixed $\ell$, as $n,R,t\to\infty$, the optimum certified by the
+uniform mean on product lists is $\Gm(w)+o(1)$
+(Theorem~\ref{th:product}). The finite bounds also cover growing
+numbers of blocks. The cardinalities of the candidate lists have
+no prescribed upper bounds.
+
+The distinction between two ways of biasing the sample is substantial.
+A small per-point relative entropy together with an upper bound on
+$\E_Q[-\log Z]$ gives the same product restriction. For a lower bound
+on $\E_Q Z$, an exponentially small per-point R\'enyi divergence of
+fixed order $q>1$ suffices, with the explicit budget in
+Section~\ref{sec:product}. At $q=1$, a rare favorable sample can carry
+the whole mean. In equal blocks we determine the threshold for attaining
+the unrestricted exponent in the following sense. For fixed $b>0$ and
+$\KL(Q\Vert U)\le Me^{-bn}$, attaining that exponent with
+$\E_Q Z\ge e^{-L}$ requires $\liminf L/n\ge b$.
+There are choices of windows, parameters and lists with $L/n\to b$
+that achieve it (Theorem~\ref{th:endpoint}). We also give a separate
+one-nat lower bound per selected point for laws supported on hard
+packings of nearly maximal cardinality.
+
+\subsection*{Related results}
+
+Zykov's theorem on counts of cliques, applied to complements, gives
+the extremal number of independent sets of each size. We use a relaxed
+version and include its weighted proof. See \cite[Theorem 3.2]{GM}
+for the exact theorem. S.\,J. Lee \cite{Lee} studies independent vertex
+retention in a uniform hypergraph, giving an upper bound on the matching
+number and a lower bound on the independence number. We need a lower-tail
+estimate for matching size under sampling without replacement. Two
+steps connect it to the counting theorem. We thin the sample again and
+control pair inclusion under a quadratic tilt of the number retained.
+
+Johnson, Moore and Ylvisaker \cite{JMY} relate maximin design and
+determinants in the weak-correlation regime. See also the discussion
+following (19.8) in \cite{LT} and the treatment of design by point
+processes in \cite{PLC}. Karvonen, S\"arkk\"a and Tanaka \cite{KST}
+study approximate Fekete points for a truncated feature expansion.
+Here the full Gaussian kernel is used, with cardinality itself varying
+under a prescribed determinant threshold. The finite packing count used
+below is a case of the parametric packing bound in
+\cite[Theorem 6.1]{HW}.
+
+For a fixed-size determinantal process the sum of the minors is the
+usual normalization \cite[Proposition 5.1]{KT}. Kronecker spectral
+factorization for such computations is standard
+\cite[Corollary 2.2]{MS}. We ask how large a cardinality the resulting
+mean can certify, uniformly over the factors. The R\'enyi
+change-of-measure step is an instance of
+\cite[Theorem 2.1]{ACD}. The normalization there is
+$R_q=D_q/q$ in our notation. The geometric conclusions below depend
+on controlling the matching transform uniformly even for a very large
+number of candidates.
+
+\section{A matching bound for fixed-size samples}\label{sec:graph}
+
+Let $G$ be a finite simple graph on $N$ vertices, with independence
+number $a$. For $S$ a uniform $M$-subset, $2\le M\le N$, let
+$\nu(S)$ denote the largest number of vertex-disjoint edges in $G[S]$.
+Other edges among the endpoints are allowed. Write
+\[
+ d_M=\min\{1,M/a-M/N\},\qquad
+ u=1-e^{-1/2},\qquad \kappa=\frac{u^2}{2e^2}>\frac1{100}.
+\]
+The numerical inequality follows, for example, from
+$1.648<e^{1/2}<1.649$ by the exponential series.
+
+\begin{theorem}\label{th:matching}
+For every $0<c\le1$,
+\begin{align}
+ -\log\E_U e^{-c\nu(S)}&\ge c\kappa(M-1)d_M,\label{eq:match}\\
+ \KL(Q\Vert U)+c\E_Q\nu(S)&\ge c\kappa(M-1)d_M\label{eq:matchQ}
+\end{align}
+for every law $Q$ on the $M$-subsets. In particular for $h\ge0$,
+\[
+ U\{\nu(S)\le h\}\le \exp\{h-\kappa(M-1)d_M\}.
+\]
+\end{theorem}
+
+We first record the independent-set estimate behind the argument.
+For $0\le j\le N$, the probability $p_j$ that a uniform $j$-subset
+is independent satisfies
+\begin{equation}\label{eq:ind}
+ p_j\le \frac{\binom aj(N/a)^j}{\binom Nj}
+ \le\exp\!\left[-\left(\frac1a-\frac1N\right)\binom j2\right].
+\end{equation}
+Here $\binom aj=0$ for $j>a$. To see the first inequality for $j\ge1$,
+assign weights $1/N$ to the vertices and sum their products over all
+independent $j$-sets. If two adjacent vertices have positive weights,
+no monomial contains both. With their sum fixed, moving the entire
+weight to one endpoint can only increase the objective if we choose
+the endpoint with the larger linear coefficient. Iterating leaves
+an independent support. Pad its weights with zeros to length $a$.
+The $j$th elementary symmetric function is maximized by equal weights.
+Indeed, with any two weights of fixed sum its only variable term is a
+nonnegative multiple of their product. A maximizer of smallest sum of
+squares therefore has equal weights. The claimed estimate follows
+by comparison with the starting weights. To prove the second inequality
+for $j\le a$, take logarithms of the falling factorials and use
+\[
+ \log(1-i/a)-\log(1-i/N)\le -i(1/a-1/N),\qquad 0\le i<j.
+\]
+
+\begin{proof}[Proof of Theorem~\ref{th:matching}]
+Condition on $S$ and keep each of its vertices independently with
+probability $u$. Deletion of both endpoints of every edge of a fixed
+maximum matching suffices for independence of the survivors. The
+conditional probability of this deletion is
+$(1-u)^{2\nu(S)}=e^{-\nu(S)}$. The number $J$ of survivors has law
+$\operatorname{Bin}(M,u)$ and conditional on $J$ the survivors are a
+uniform $J$-subset of the original graph. Consequently
+\[
+ \E_U e^{-\nu(S)}\le \E p_J\le \E e^{-\delta\binom J2},
+ \qquad \delta=\min\{1/M,1/a-1/N\}.
+\]
+Write $f(x)=-\log\E\exp(-x\binom J2)$ for $0\le x\le\delta$.
+Under the law of the $M$ retention indicators reweighted by
+$\exp(-x\binom J2)$ and normalized, $f'(x)$ is the mean of
+$\binom J2$. If $h$ of the other indicators are one, the conditional
+probability for any remaining indicator to be one is
+\[
+ \frac{u e^{-xh}}{1-u+u e^{-xh}}\ge u/e,
+\]
+since $xh\le1$. Conditioning on all but one of two indices, and then
+averaging the same one-site bound for the other, gives probability at
+least $(u/e)^2$ that both are retained. Thus
+$f'(x)\ge\kappa M(M-1)$. Integration and $M\delta=d_M$ give
+\eqref{eq:match} at $c=1$. Concavity of $z^c$ on $[0,1]$ gives the
+other values.
+
+The nonnegativity of the relative entropy of $Q$ with respect to the
+probability measure $e^{-c\nu}U/\E_U e^{-c\nu}$ proves
+\eqref{eq:matchQ}. Here $\KL(Q\Vert U)=\E_Q\log(Q/U)$ on this finite
+space. The last assertion follows from Markov's inequality.
+\end{proof}
+
+\begin{remark}\label{rem:sharp}
+For a disjoint union of $a$ equal cliques the first bound in
+\eqref{eq:ind} is exact. When $M\le a/2$, integrating
+$1/(1-x)\le2$ for $0\le x\le1/2$ shows that
+\[
+ -\log\E_U e^{-\nu}\le -\log p_M
+       \le 2(1/a-1/N)\binom M2 .
+\]
+This matches the scale of \eqref{eq:match} for $c=1$. For $M\ge 2a$,
+the cap in $d_M$ equals one and $\nu\le M/2$ gives the matching
+linear scale. We do not claim an optimal constant.
+\end{remark}
+
+\section{Finite packing counts}\label{sec:pack}
+
+Let $V_n=\vol(B_1^n)$ and write $A_n(R,r)$ for the largest size of an
+$r$-separated subset of $B_R^n$, where $r>0$ and $R\ge0$. Separation
+allows equality. Use the moving-ball upper density of the union of the
+packing balls, taking the upper limit as the window radius tends to
+infinity of the supremum over its center.
+
+\begin{lemma}\label{lem:count}
+For all $n\ge1$ we have $1\le D_n\le 2^n$ and
+\begin{equation}\label{eq:count}
+ D_n(R/r)^n\le A_n(R,r)\le D_n(1+R/r)^n .
+\end{equation}
+Also $A_n(R,r)\le(1+2R/r)^n$.
+\end{lemma}
+
+\begin{proof}
+For fixed dimension and separation one, the volume fraction differs
+from the center count per unit volume times $V_n/2^n$ by a quantity
+tending uniformly to zero. The discrepancy is bounded by the relative
+volume of a shell of bounded thickness. Periodic center sets with cubic
+period cells suffice in taking the supremum. Indeed, cover a large ball
+of near-optimal center count by the half-open mesh cubes of side $H$
+meeting it. Their union lies in the ball enlarged by $\sqrt n H$.
+First fix $H$ and let the radius grow. Some cube has intensity at
+least the intensity in the ball times a factor tending to one. Repeating
+its contents with period $H+1$ preserves separation and costs the factor
+$(H/(H+1))^n$ in intensity. Let $H$ increase. In particular the supremum
+is the same for the conventional fixed-center definition.
+
+A maximal separated set on a cubic torus of side greater than two has
+its unit balls covering the torus, so $D_n\ge1$. Volume gives
+$D_n\le 2^n$. The supremal center intensity at separation $r$ is
+$\rho_*=D_n/(V_n r^n)$. Translating the counting window uniformly
+over a period cell of a packing with intensity tending to $\rho_*$
+proves the lower bound.
+
+The upper bound follows from \cite[Theorem 6.1]{HW} with
+$K=B_{r/2}^n$ and parameter $2$. The enlarged convex hull of the
+centers lies in $B_{R+r}^n$. Here is a direct version of the averaging
+argument. Fix a configuration of $m$ points in $B_R^n$ and a mesh
+spacing $T>2(R+r)$. Start with cubic periodic packings of intensities
+$\rho\to\rho_*$. Enlarge their periods by integer multiples so the
+side lengths $H'$ go to infinity. Place copies of the configuration
+at mesh points of spacing $T$ at least $R+r$ from the cell boundary,
+and repeat in all cells. The copies are mutually $r$-separated even
+across boundaries. Their number $J$ per cell has
+$J/(H')^n\to T^{-n}$.
+
+Translate the original packing uniformly modulo its period and delete
+every original center at distance less than $r$ from the inserted
+points. Expected deletions per cell are at most
+$J\rho V_n(R+r)^n$. Comparing the resulting mean intensity with
+$\rho_*$ gives
+\[
+ \rho+\frac{J}{(H')^n}\bigl(m-\rho V_n(R+r)^n\bigr)\le\rho_* .
+\]
+Passing to the limit proves $m\le \rho_*V_n(R+r)^n$. Finally the
+open balls of radius $r/2$ about the given points are disjoint in
+$B_{R+r/2}^n$, giving the last assertion.
+\end{proof}
+
+\section{The single-determinant test}\label{sec:single}
+
+For a list of $M$ points, including the possibility of repeated
+labels at the same location, put $F=-(\log\det K)/M$, with value
+$+\infty$ at a singular matrix. Write $C_n(R,t)$ for the largest $M$
+with $F\le e^{-nt}$ in $B_R^n$. The matrix in \eqref{eq:kernel} is a
+Gram matrix of the functions
+$\exp(i\sqrt{nt}\ip{g}{x_j})$ in the space of square-integrable
+functions of a standard Gaussian vector $g$. In particular its
+principal determinants are in $[0,1]$.
+
+Two simple estimates will be used more than once. First, for any set
+$\mathcal M$ of disjoint pairs,
+\begin{equation}\label{eq:fischer}
+ \det K\le\prod_{\{i,j\}\in\mathcal M}
+       \bigl(1-e^{-nt\norm{x_i-x_j}^2}\bigr).
+\end{equation}
+This is Hadamard--Fischer applied to pairs and singletons. In the Gram
+representation, the squared volume factors over successive groups
+after projecting away the preceding groups. Projection can only
+decrease each group's volume. A singular list satisfies the inequality
+immediately. Thus if edges join labels at distance strictly less than
+$r$, then
+\begin{equation}\label{eq:match-det}
+ Z(S)\le e^{-\beta\nu(S)},\qquad \beta=e^{-nt r^2}.
+\end{equation}
+
+\begin{lemma}\label{lem:rows}
+Let $t\ge4$, $B\ge4$, and $s^2=1+(\log B)/t$. On an $s$-separated
+list one has
+\begin{equation}\label{eq:rows}
+ F\le \frac{t+\log B}{t+\log B-1/3}\,(3/B)^n e^{-nt}.
+\end{equation}
+In particular $F\le e^{-nt}$ for $B=4$ and
+$F\le 2(3/8)^n e^{-nt}$ for $B=8$.
+\end{lemma}
+
+\begin{proof}
+Fix a row $i$, and put $d_j=\norm{x_i-x_j}/s$ for $j\ne i$.
+For $a>1/3$, integration over superlevel sets gives
+\begin{align*}
+ \sum_{j\ne i}e^{-na d_j^2}
+ &\le\int_1^\infty na e^{-na v}(1+2\sqrt v)^n\,\dd v\\
+ &\le 3^n e^{-na}\frac{a}{a-1/3}.
+\end{align*}
+The first inequality uses Lemma~\ref{lem:count} on the points scaled
+by $1/s$, counting those with $d_j^2\le v$. The second uses the tangent
+$\log 3+(v-1)/3$ to the concave function $\log(1+2\sqrt v)$.
+For $a=(t+\log B)/2>8/3$ the right side is at most
+$3e^{-8/3}(8/7)<1/4$, bounding the absolute row sums of $K-I$.
+For twice this $a$ the estimate bounds the sums of squares of the same
+rows by the right side of \eqref{eq:rows}. The eigenvalues of $K-I$
+lie in $[-1/4,1/4]$ and sum to zero. The inequality
+$-\log(1+x)+x\le x^2$ on this interval, summed over them, yields
+$F\le\tr((K-I)^2)/M$. For $B=4$ the multiplier of $e^{-nt}$ is
+at most $(16/15)(3/4)<1$.
+\end{proof}
+
+\begin{theorem}\label{th:capacity}
+For $R>0$, $t\ge4$, let
+\[
+ s^2=1+\frac{\log4}{t},\qquad r_t^2=1-\frac{\log(2+4t)}{nt},
+ \qquad s,r_t>0.
+\]
+Then
+\begin{equation}\label{eq:cap}
+ D_n(R/s)^n\le C_n(R,t)
+ \le \left(1+\frac1{2t}\right)D_n(1+R/r_t)^n.
+\end{equation}
+In particular,
+\[
+ \frac{\log C_n(R,t)}n-\log R
+      =\gamma_n+O\!\left(\frac1t+\frac1R+\frac{\log t}{nt}\right)
+\]
+with an absolute constant.
+\end{theorem}
+
+\begin{proof}
+The lower bound is immediate from the two preceding lemmas on counts
+and row sums. For the upper bound, $\log(2+4t)/t$ decreases for $t\ge4$
+and is less than one there. In a list passing the test, apply
+\eqref{eq:match-det} with $r=r_t$ to the full label set. It gives
+$\nu\le M/(2+4t)$. Deleting both endpoints of a maximum matching leaves
+an $r_t$-separated list of size at least $2tM/(1+2t)$. Apply
+\eqref{eq:count}. This proves finiteness as well. The set of feasible
+positive integers contains one and therefore has a maximum.
+The logarithmic estimate follows using the positive absolute lower
+bound on $r_t$.
+\end{proof}
+
+\section{Uniform and biased means on products}\label{sec:product}
+
+For an arbitrary list of $N$ candidates, the uniform mean is
+\begin{equation}\label{eq:esym}
+ \E_U Z=\binom NM^{-1}[z^M]\det(I+zK).
+\end{equation}
+This follows by expanding the columns. It also expresses the numerator
+as an elementary symmetric polynomial of the eigenvalues
+\cite[Proposition 5.1, (179)]{KT}. For a product list the kernel is a
+Kronecker product of the block kernels, all with coefficient $nt/2$.
+Tensor products of orthonormal eigenbases yield the eigenvalues by
+multiplication. The subset in \eqref{eq:esym} can be any set of
+$M$ distinct labels, including a set with no product structure.
+
+Fix positive dimensions $n_i$ and $\ell\ge2$. For a law $Q$ on the
+$M$-subsets and $q>1$ let
+\[
+ D_q(Q\Vert U)=\frac1{q-1}\log\E_U (Q/U)^q,\qquad
+ p=\frac q{q-1}.
+\]
+We permit $q=\infty$ with $D_\infty=\log\max(Q/U)$ and $p=1$.
+Put $\base=10+\log(6\sqrt\ell)$. Consider the following three tests.
+The first uses no sampling law other than $U$.
+\begin{align}
+ &\E_U Z\ge e^{-L} .\tag{U}\label{test:U}\\
+ &\KL(Q\Vert U)\le M e^{-\base n},\qquad
+     \E_Q[-\log Z]\le L .\tag{K}\label{test:K}\\
+ &D_q(Q\Vert U)\le M e^{-\base n},\qquad
+     \E_Q Z\ge e^{-L} .\tag{R}\label{test:R}
+\end{align}
+For each test separately, let $P$ be the largest certified $M$
+over the following choices. Take finite nonempty lists
+$X_i\subset B_{R_i}^{n_i}$ with multiplicities allowed,
+$\sum_i R_i^2\le R^2$, and all $N=\prod_i |X_i|$ product labels.
+Choose $Q$ freely when required. The value $M=1$ is allowed. Every
+test implies existence of a single subset satisfying $Z\ge e^{-L}$,
+so Theorem~\ref{th:capacity} bounds the positive integer $P$ whenever
+$t\ge4$. No bound on $N$ enters this definition.
+
+\begin{theorem}\label{th:product}
+For \eqref{test:U} and \eqref{test:K} set $\sigma=\base$. For
+\eqref{test:R} set $\sigma=\base+(\log p)/n$.
+Suppose $R\ge1$, $t\ge2\sigma$, and define
+\[
+ r=\sqrt{1-\sigma/t},\qquad s=\sqrt{1+(\log4)/t}.
+\]
+For each test the corresponding maximum satisfies
+\begin{equation}\label{eq:prod}
+ e^{n\Gm(w)}(R/s)^n
+ \ \le\ P\ \le\
+ \frac{e^{n\Gm(w)}}{(1-e^{-3n})^\ell}
+       \left(\frac{R+r\sqrt\ell}{r}\right)^n .
+\end{equation}
+Consequently
+\begin{equation}\label{eq:prodrate}
+ \frac{\log P}{n}-\log R
+ =\Gm(w)+O\!\left(\frac{\sigma}{t}
+        +\log(1+\sqrt\ell/R)+e^{-3n}\right)
+\end{equation}
+with an absolute constant.
+\end{theorem}
+
+For equal blocks the rate on the right is
+$\gamma_{n/\ell}-(\log\ell)/2$. In particular, for any fixed
+$\ell\ge2$, the classical bound of Kabatiansky and Levenshtein, as
+recorded in \cite[p.~2]{CZ}, gives
+\begin{equation}\label{eq:KLpacking}
+ \limsup_{d\to\infty}\gamma_d<\tfrac12\log2 .
+\end{equation}
+Indeed the quoted upper bound on $\Delta_d$ is
+$2^{-(0.5990\ldots+o(1))d}$. Thus the limiting upper rate for equal
+blocks is strictly negative when $R,t,n\to\infty$ and
+$\log p=o(nt)$ in the third test. The unrestricted rates are
+nonnegative by Lemma~\ref{lem:count}. For unequal blocks the comparison
+in \eqref{eq:prodrate} uses the weighted block rates. It does not
+assume those rates converge.
+
+\subsection*{From the tests to a large independent fraction}
+
+For any trial with $M\ge2$, join product labels at distance less
+than $r$. Use $a,d_M,\nu$ as in Section~\ref{sec:graph}, and put
+$\beta=e^{-ntr^2}$. We claim that every passing trial satisfies
+\begin{equation}\label{eq:necessary}
+ d_M\le(4/\kappa)e^{-\base n}<1 .
+\end{equation}
+For \eqref{test:U} use \eqref{eq:match-det} and
+\eqref{eq:match} at $c=\beta$ to get
+$\kappa(M-1)d_M\le L/\beta=M e^{-\sigma n}$. For \eqref{test:K},
+$\E_Q\nu\le L/\beta$ and \eqref{eq:matchQ} at $c=1$ gives
+$\kappa(M-1)d_M\le2M e^{-\base n}$.
+
+For \eqref{test:R}, use concavity first, before changing measure.
+It gives
+\[
+ e^{-L}\le\E_Q Z\le\E_Q e^{-\beta\nu}
+                  \le(\E_Q e^{-\nu})^\beta.
+\]
+H\"older's inequality in the form of \cite[Theorem 2.1]{ACD} yields
+\begin{align*}
+ \E_Q e^{-\nu}
+ &\le\exp(D_q(Q\Vert U)/p)\,(\E_U e^{-p\nu})^{1/p}\\
+ &\le\exp\bigl((D_q(Q\Vert U)+\log\E_U e^{-\nu})/p\bigr).
+\end{align*}
+At $q=\infty$ this follows by a direct bound on $Q/U$. Therefore
+\[
+ -\log\E_U e^{-\nu}
+ \le D_q(Q\Vert U)+pL/\beta\le 2M e^{-\base n}.
+\]
+Now \eqref{eq:match} with $c=1$ finishes \eqref{eq:necessary}.
+
+\subsection*{Counting along fibers}
+
+For any separation $r>0$, every independent set intersects each fiber
+parallel to the $i$th coordinate block in at most $A_{n_i}(R_i,r)$
+labels. Thus, writing $C(r)=\prod_i A_{n_i}(R_i,r)$,
+\begin{align}
+ a&\le (N/|X_i|) A_{n_i}(R_i,r),\qquad
+ a^\ell\le N^{\ell-1} C(r),\label{eq:fiber}\\
+ C(r)&\le e^{n\Gm(w)}
+             \left(\frac{R+r\sqrt\ell}{r}\right)^n .\label{eq:balls}
+\end{align}
+Indeed, by \eqref{eq:count} each factor is at most
+$D_{n_i}((R_i+r)/r)^{n_i}$. Apply weighted arithmetic--geometric
+mean to $(R_i+r)^2/w_i$ and then use
+$\sum_i(R_i+r)^2\le(R+r\sqrt\ell)^2$.
+This also covers zero block radii.
+
+\begin{proof}[Proof of Theorem~\ref{th:product}]
+Set $R_i=R\sqrt{w_i}$ and choose maximal-cardinality $s$-separated
+lists in each block. Their full product is $s$-separated. Selecting
+all labels costs zero information. Lemmas~\ref{lem:count}
+and~\ref{lem:rows} prove the lower bound, in particular
+\[
+ P\ge (R/(s\sqrt\ell))^n,
+\]
+using $H(w)\le\log\ell$ and $D_{n_i}\ge1$. When $P=1$, the upper
+bound follows from $C(r)\ge1$ and \eqref{eq:balls}.
+
+Otherwise take a maximizing trial with $M=P$. The count bound gives
+$a\le(1+2R/r)^n\le(4R)^n$. As $s<3/2$, this shows
+$M/a\ge(6\sqrt\ell)^{-n}$. The minimum defining $d_M$ is uncapped
+by \eqref{eq:necessary}, so
+\[
+ 1-a/N=\frac aM d_M\le(4/\kappa)e^{-10n}\le e^{-3n}.
+\]
+The first inequality in \eqref{eq:fiber} now bounds every
+$|X_i|$ by $A_{n_i}(R_i,r)/(1-e^{-3n})$. Multiplication gives
+\eqref{eq:prod}, since $M\le N$. Taking logarithms, using $\ell\le n$
+and $\sigma/t\le1/2$, proves \eqref{eq:prodrate}.
+\end{proof}
+
+\section{A sharp scale for the relative entropy budget}\label{sec:endpoint}
+
+We now pair a relative entropy budget with the \emph{mean determinant}.
+This changes the conclusion of Theorem~\ref{th:product}. To express the
+threshold without any convergence assumption on $\gamma_n$, say that
+a sequence of trials attains the unrestricted rate if
+\begin{equation}\label{eq:attain}
+ \frac{\log M}n-\log R=\gamma_n+o(1).
+\end{equation}
+
+\begin{theorem}\label{th:endpoint}
+Fix $\ell\ge2$ and $b>0$. Let $n$ tend to infinity through multiples
+of $\ell$, with equal blocks of dimension $n/\ell$ and
+$R,t\to\infty$. Assume full product lists as in
+Section~\ref{sec:product} and laws $Q$ satisfying
+\begin{equation}\label{eq:bias}
+ \KL(Q\Vert U)\le M e^{-bn},\qquad \E_Q Z\ge e^{-L},
+ \qquad L=M e^{-nt}.
+\end{equation}
+If \eqref{eq:attain} holds, then $\liminf L/n\ge b$.
+
+Conversely, for each $b>0$ there exist such sequences satisfying
+\eqref{eq:bias} and \eqref{eq:attain} with $L/n\to b$. In the
+construction one may also require $D_q(Q\Vert U)\le M e^{-bn}$
+simultaneously for $1<q\le1+e^{-2nt}$.
+\end{theorem}
+
+The converse selects the radii and kernel parameters. The conclusion
+is sharp for this existence statement. We make no assertion of
+attainability for every prescribed pair of sequences $R,t$.
+
+\subsection*{Necessity}
+
+Use $r^2=1-1/\sqrt t$ for all sufficiently large $n$ and write $a$ for
+the largest number of $r$-separated labels. Then
+\[
+ a\le D_n(1+R/r)^n,\qquad M/a\ge e^{-o(n)}
+\]
+by \eqref{eq:attain}. Throughout, lower bounds written with
+$e^{-o(n)}$ allow an unspecified nonnegative error in the exponent
+whose quotient by $n$ tends to zero.
+
+If $a<M/2$ we have $d_M=1$. In the complementary case, \eqref{eq:balls}
+and \eqref{eq:KLpacking} give for some fixed $\delta>0$ and all large $n$
+\[
+ C(r)\le R^n\exp\!\left(n(\gamma_{n/\ell}-\tfrac12\log\ell+o(1))\right)
+       \le R^n e^{-\delta n}.
+\]
+Since $\gamma_n\ge0$, the bound $a\ge M/2$ gives
+$a/C(r)\ge e^{\delta n/2}$ eventually.
+Equation~\eqref{eq:fiber} implies $N/a\ge(a/C(r))^{1/(\ell-1)}$.
+In either case $d_M\ge e^{-o(n)}$. Theorem~\ref{th:matching} yields
+\begin{equation}\label{eq:low}
+ -\log\E_U e^{-\nu}\ge M e^{-o(n)} .
+\end{equation}
+
+Consider the event $A=\{\nu\le2M e^{-n\sqrt t}\}$. Markov's inequality
+and \eqref{eq:low} show that
+$U(A)\le\exp(-M e^{-o(n)})$, because the cutoff is negligible
+compared with the right side of \eqref{eq:low}. Outside $A$,
+\eqref{eq:match-det} gives $Z\le e^{-2L}$. Since $Z\le1$, we obtain
+\begin{equation}\label{eq:rare}
+ Q(A)\ge\frac{e^{-L}-e^{-2L}}{1-e^{-2L}}=\frac1{1+e^L}.
+\end{equation}
+The log-sum inequality for the two cells $A,A^c$ and the bound
+$\log 2$ on binary entropy imply
+\[
+ M e^{-bn}\ge\KL(Q\Vert U)
+ \ge Q(A)\log(1/U(A))-\log2
+ \ge \frac{M e^{-o(n)}}{1+e^L}-\log2 .
+\]
+As $\log M/n\to\infty$ by \eqref{eq:attain}, the additive term after
+division by $M$ is $o(e^{-bn})$. Taking logarithms gives
+$L\ge bn-o(n)$.
+
+\subsection*{A product list containing a prescribed good sample}
+
+We isolate the construction since it also describes how biased means
+can evade uniform tests. Take $t=n$, put $\eps=n^{-1/4}$,
+$s=\sqrt{1+(\log 8)/t}$, and for a chosen large integer $M$ set
+\begin{equation}\label{eq:choice}
+ R=\frac{s}{1-\eps}(2M/D_n)^{1/n},\qquad R_i=R/\sqrt\ell.
+\end{equation}
+By \eqref{eq:count} there are $2M$ points separated by $s$ in the
+ball of radius $(1-\eps)R$. Rotate the entire configuration by one
+Haar distributed orthogonal map. For a fixed nonzero vector, the
+fraction of squared norm in one block has mean $1/\ell$ and variance
+\[
+ \frac{2(1/\ell)(1-1/\ell)}{n+2}.
+\]
+Indeed, normalizing a standard Gaussian vector gives the uniform
+direction, and the fraction is beta with parameters
+$n/(2\ell)$ and $(n-n/\ell)/2$. Exceeding $R_i$ in that block
+requires a fraction larger than $1/(\ell(1-\eps)^2)$.
+Chebyshev's inequality and the union bound give failure probability
+$O_\ell(1/(n\eps^2))$ for a point, also valid at zero. By averaging,
+one rotation retains at least $M$ points inside the product of block
+balls for all sufficiently large $n$.
+
+Choose $M$ of the retained points. Take their distinct projections in
+each block as the candidate lists. The full product has
+$M\le N\le M^\ell$ and contains the chosen subset $T$. The construction
+of $R$ gives \eqref{eq:attain} exactly up to the error
+$(\log(1-\eps)-\log s)-(\log 2)/n$. By Lemma~\ref{lem:rows},
+\begin{equation}\label{eq:good}
+ Z(T)\ge e^{-\theta_n L},\qquad \theta_n=2(3/8)^n.
+\end{equation}
+
+\subsection*{Attaining the threshold}
+
+Take $M=\lceil (b+n^{-1/4})n e^{n^2}\rceil$ in \eqref{eq:choice}.
+In particular $R\to\infty$ and $L=bn+n^{3/4}+O(e^{-n^2})$. Define
+\[
+ \lambda=\exp(-(1-\theta_n)L),\qquad
+ Q=(1-\lambda)U+\lambda\delta_T,\qquad h=\log\binom NM .
+\]
+Then $\E_Q Z\ge\lambda Z(T)\ge e^{-L}$. Since
+$h\le M(1+(\ell-1)\log M)=O_{b,\ell}(M n^2)$, convexity of relative
+entropy gives
+\[
+ \KL(Q\Vert U)/M\le\lambda h/M
+       \le O_{b,\ell}(n^2)\exp(-bn-n^{3/4}+o(1))
+       \le e^{-bn}
+\]
+eventually. More generally convexity of $z^q$ gives
+\begin{equation}\label{eq:qmix}
+ D_q(Q\Vert U)
+ \le\frac{\log(1+\lambda(e^{(q-1)h}-1))}{q-1}
+ \le\lambda h e^{(q-1)h}.
+\end{equation}
+For $q-1\le e^{-2nt}$ the exponent $(q-1)h=o(1)$ uniformly, proving
+the last assertion of Theorem~\ref{th:endpoint}.
+
+\begin{corollary}\label{cor:tiny}
+With a larger allowed total log loss, there are equal-block trials
+attaining \eqref{eq:attain} with $\E_Q Z\ge e^{-L}$ and even
+$\KL(Q\Vert U)=o(e^{-cn})$ for every fixed $c>0$.
+\end{corollary}
+\begin{proof}
+Use \eqref{eq:choice} with $M=\lceil e^{2n^2}\rceil$, again taking
+$t=n$. Now $L\ge e^{n^2}$ and $\log h=O_\ell(n^2)$ when $h>0$.
+The same mixture gives the assertion.
+\end{proof}
+
+The gain from bias concerns a bounded observable with a very small target
+mean. A large value contributed by one sample suffices. The expectation
+of the negative logarithm in \eqref{test:K} imposes a different constraint
+on the rest of the law. Theorems~\ref{th:product} and~\ref{th:endpoint}
+leave open the transition for intermediate orders tending to one.
+
+\section{Information for exact separation}\label{sec:hard}
+
+There is a related statement without any Gaussian kernel. Here a stronger
+cardinality hypothesis gives a lower bound on the information per label
+that stays bounded away from zero.
+
+\begin{theorem}\label{th:hard}
+Fix $\ell\ge2$ and equal blocks as in Theorem~\ref{th:endpoint}.
+Let $R/n\to\infty$ and let $Q$ be supported on $1$-separated $M$-subsets
+of the product list. If
+\[
+ \liminf_{n\to\infty}\frac{M}{D_n R^n}\ge \tau,\qquad 0<\tau\le1,
+\]
+then
+\begin{equation}\label{eq:hard}
+ \liminf_{n\to\infty}\frac{\KL(Q\Vert U)}M
+ \ge \int_0^1-\log(1-\tau x)\,\dd x
+ =
+ \begin{cases}
+  1+\dfrac{1-\tau}{\tau}\log(1-\tau),&0<\tau<1,\\[4pt]
+  1,&\tau=1 .
+ \end{cases}
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For the graph of distances less than one,
+$M\le a\le D_n(R+1)^n$. Thus $\liminf M/a\ge\tau$ since
+$(1+1/R)^n\to1$. The fiber argument \eqref{eq:fiber}--\eqref{eq:balls}
+at $r=1$, with \eqref{eq:KLpacking}, again implies that $N/a$ is
+exponentially large. The support requirement implies
+$\KL(Q\Vert U)\ge-\log p_M$, where $p_M$ is the uniform probability
+of choosing an independent set. This follows by conditioning $U$ on
+independence and using nonnegativity of the remaining divergence.
+By the first bound in \eqref{eq:ind} we have
+\[
+ \frac{\KL(Q\Vert U)}M\ge
+ \frac1M\sum_{i=0}^{M-1}
+   \bigl(\log(1-i/N)-\log(1-i/a)\bigr).
+\]
+The mean of the first terms is $o(1)$, since $M/N\to0$. For any
+$0<\tau'<\tau$, eventually $i/a\ge\tau'i/M$. Use the Riemann sum
+with $\tau'$ and then monotone convergence as $\tau'\uparrow\tau$.
+This proves \eqref{eq:hard}.
+\end{proof}
+
+In particular, a sample size at least $(1-o(1))D_nR^n$ costs at least
+$1-o(1)$ nats per point relative to uniform sampling. An error $o(1)$
+only after dividing a log cardinality by $n$ does not ensure a positive
+$\tau$. The theorem neither supplies a per-point lower bound linear
+in dimension nor assumes the existence of a law on every given list.
+
+\section*{Scope, verification and authorship}
+The question whether $-\log_2(\Delta_n)/n$ converges for the optimal density
+$\Delta_n$ of arbitrary Euclidean sphere packings remains open.
+The programs check finite graphs, Gaussian minors, change-of-measure inequalities and the scales in the constructions. The uniform estimates and the limits are proved analytically.
+
+The author uses the publication name janahesse580, set the research
+objectives, directed the project and authorized public release.
+OpenAI Codex carried out substantial mathematical development, including
+proposing arguments and checking them, searched the literature, wrote
+and ran the verification code, and drafted and revised the manuscript.
+These checks are internal. The work has not been peer reviewed.
+The literature comparisons describe the sources examined and do not
+establish priority.
+
+\begin{thebibliography}{99}
+\raggedright
+\bibitem{ACD}
+R. Atar, K. Chowdhary and P. Dupuis.
+Robust bounds on risk-sensitive functionals via R\'enyi divergence.
+\emph{SIAM/ASA Journal on Uncertainty Quantification}
+\textbf{3} (2015), 18--33.
+\doi{10.1137/130939730}. \arxiv{1310.6391v1}.
+
+\bibitem{CZ}
+H. Cohn and Y. Zhao.
+Sphere packing bounds via spherical codes.
+\emph{Duke Mathematical Journal} \textbf{163} (2014), 1965--2002.
+\doi{10.1215/00127094-2738857}. \arxiv{1212.5966v2}.
+
+\bibitem{GM}
+D. Galvin and P. Marmorino.
+Counting independent sets in regular graphs with bounded independence
+number. Preprint, 2024. \arxiv{2410.19959v1}.
+
+\bibitem{HW}
+M. Henk and J.\,M. Wills.
+Packings, sausages and catastrophes.
+\emph{Beitr\"age zur Algebra und Geometrie} \textbf{62} (2021),
+265--280. \doi{10.1007/s13366-020-00502-x}. \arxiv{2005.04267v1}.
+
+\bibitem{JMY}
+M.\,E. Johnson, L.\,M. Moore and D. Ylvisaker.
+Minimax and maximin distance designs.
+\emph{Journal of Statistical Planning and Inference} \textbf{26}
+(1990), 131--148. \doi{10.1016/0378-3758(90)90122-B}.
+
+\bibitem{KST}
+T. Karvonen, S. S\"arkk\"a and K. Tanaka.
+Kernel-based interpolation at approximate Fekete points.
+\emph{Numerical Algorithms} \textbf{87} (2021), 445--468.
+\doi{10.1007/s11075-020-00973-y}. \arxiv{1912.07316v3}.
+
+\bibitem{KT}
+A. Kulesza and B. Taskar.
+Determinantal point processes for machine learning.
+\emph{Foundations and Trends in Machine Learning}
+\textbf{5} (2012), 123--286.
+\doi{10.1561/2200000044}. \arxiv{1207.6083v4}.
+
+\bibitem{Lee}
+S.\,J. Lee.
+On the matching number and the independence number of a random
+induced subhypergraph of a hypergraph.
+\emph{Bulletin of the Korean Mathematical Society} \textbf{55} (2018),
+1523--1528. \doi{10.4134/BKMS.b170883}.
+\href{https://www.kci.go.kr/kciportal/landing/article.kci?arti_id=ART002390616}{KCI abstract}.
+
+\bibitem{LT}
+C.\,D. Lin and B. Tang.
+Latin hypercubes and space-filling designs.
+Online version, 2022. \arxiv{2203.06334v1}.
+
+\bibitem{MS}
+Z. Mariet and S. Sra.
+Kronecker determinantal point processes.
+Preprint version, 2016. \arxiv{1605.08374v1}.
+
+\bibitem{PLC}
+M.\,T. Pratola, C.\,D. Lin and P.\,F. Craigmile.
+Optimal design emulators: a point process approach.
+Preprint version, 2022. \arxiv{1804.02089v3}.
+\end{thebibliography}
+
+\end{document}
